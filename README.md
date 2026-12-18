@@ -46,8 +46,9 @@ and 90% of the advisories with confirmed attacks are covered.
 4. **Unit of analysis.** One row per advisory.
    An advisory counts as "exploited" if at least one of its CVEs is in KEV.
    EPSS = the highest score among its CVEs.
-5. **Pre-registration.** Hypotheses and thresholds were written before looking at the results:
-   [hypotheses.md](hypotheses.md).
+5. **Hypotheses first.** Hypotheses and thresholds were written before looking at the results:
+   [hypotheses.md](hypotheses.md). The dates come from my working notes;
+   this repository was first published on 2026-12-18, so git history cannot prove them.
 
 Cut-off date: **2026-10-12** (KEV filtered to this date, EPSS scores from this day).
 Versions and download links: [data/raw/SOURCES.md](data/raw/SOURCES.md).
@@ -113,11 +114,13 @@ figures/             results chart
 
 Raw data are not included. Download links are in `data/raw/SOURCES.md`.
 
-## Next: Part 2
+## Part 2 (in progress, no results yet)
 
 Many teams already ask an AI chatbot what to patch first.
-In Part 2 I will give ChatGPT and Claude only the advisory text,
+In Part 2 I give ChatGPT and Claude only the advisory text,
 and check their answers against KEV and EPSS.
+So far: a 100-advisory sample (`sql/04_sample.sql`) and answers for 11 of them
+(`data/clean/ai_labels.csv`). No conclusions until the sample is complete.
 Do they repeat CVSS? Do they invent "active exploitation"?
 
 ---
@@ -168,7 +171,7 @@ y cubre el 90 % de los avisos con ataques confirmados.
 4. **Unidad de análisis.** Una fila por aviso.
    Un aviso cuenta como "explotado" si al menos uno de sus CVE está en KEV.
    EPSS = la puntuación más alta entre sus CVE.
-5. **Pre-registro.** Hipótesis y umbrales escritos antes de ver los resultados: [hypotheses.md](hypotheses.md).
+5. **Hipótesis primero.** Hipótesis y umbrales escritos antes de ver los resultados: [hypotheses.md](hypotheses.md). Las fechas salen de mis notas de trabajo; el repositorio se publicó el 2026-12-18, así que el historial de git no puede demostrarlas.
 
 Fecha de corte: **2026-10-12**.
 
@@ -217,9 +220,11 @@ se mantienen como tests de regresión.
 - **El CVSS es por aviso**, no por CVE.
 - EPSS cambia cada día. Estos resultados son de una sola fecha.
 
-## Siguiente: Parte 2
+## Parte 2 (en curso, sin resultados todavía)
 
 Muchos equipos ya preguntan a un chatbot de IA qué parchear primero.
-En la Parte 2 daré a ChatGPT y a Claude solo el texto del aviso
-y compararé sus respuestas con KEV y EPSS.
+En la Parte 2 doy a ChatGPT y a Claude solo el texto del aviso
+y comparo sus respuestas con KEV y EPSS.
+Hecho hasta ahora: una muestra de 100 avisos (`sql/04_sample.sql`) y respuestas para 11 de ellos
+(`data/clean/ai_labels.csv`). Sin conclusiones hasta completar la muestra.
 ¿Repiten el CVSS? ¿Se inventan "explotación activa"?
