@@ -1,0 +1,35 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-21-147-02
+1. EXECUTIVE SUMMARY
+- CVSS v3 7.8
+- ATTENTION: Low attack complexity
+- Vendor: Sensormatic Electronics, LLC, a subsidiary of Johnson Controls
+- Equipment: VideoEdge
+- Vulnerability: Off-by-one Error
+2. RISK EVALUATION
+Under specific circumstances, a local authenticated user may be able to exploit this vulnerability to gain administrative access.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+Johnson Controls reports the vulnerability affects the following Sensormatic Electronics products:
+- VideoEdge versions prior to 5.7.0
+3.2 VULNERABILITY OVERVIEW
+3.2.1 OFF-BY-ONE ERROR CWE-193
+VideoEdge calculates or uses an incorrect maximum or minimum value that is one more, or one less, than the correct value.
+CVE-2021-3156 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been calculated; the CVSS vector string is (AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Critical Manufacturing
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: Ireland
+3.4 RESEARCHER
+Johnson Controls reported this vulnerability to CISA.

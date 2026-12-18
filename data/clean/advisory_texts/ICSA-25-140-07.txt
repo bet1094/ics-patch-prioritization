@@ -1,0 +1,37 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-25-140-07
+1. EXECUTIVE SUMMARY
+- CVSS v3 10.0
+- ATTENTION: Exploitable remotely/low attack complexity
+- Vendor: Schneider Electric
+- Equipment: Galaxy VS, Galaxy VL, Galaxy VXL
+- Vulnerability: Missing Authentication for Critical Function
+2. RISK EVALUATION
+Successful exploitation of this vulnerability could allow an attacker to perform unauthenticated remote code execution.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+The following versions of Schneider Electric products are affected:
+- Galaxy VS: Versions prior to v6.118.0 and prior
+- Galaxy VL: Versions prior to v18.5.0 and prior
+- Galaxy VXL: Versions prior to v15.21.0 and prior
+3.2 VULNERABILITY OVERVIEW
+3.2.1 MISSING AUTHENTICATION FOR CRITICAL FUNCTION CWE-306
+Erlang/OTP is a set of libraries for the Erlang programming language. Prior to versions OTP-27.3.3, OTP-26.2.5.11, and OTP-25.3.2.20, a SSH server may allow an attacker to perform unauthenticated remote code execution (RCE). By exploiting a flaw in SSH protocol message handling, a malicious actor could gain unauthorized access to affected systems and execute arbitrary commands without valid credentials. This issue is patched in versions OTP-27.3.3, OTP-26.2.5.11, and OTP-25.3.2.20. A temporary workaround involves disabling the SSH server or to prevent access via firewall rules.
+CVE-2025-32433 has been assigned to this vulnerability. A CVSS v3.1 base score of 10.0 has been calculated; the CVSS vector string is (AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Commercial Facilities, Critical Manufacturing, Energy
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: France
+3.4 RESEARCHER
+Schneider Electric reported this vulnerability to CISA.

@@ -1,0 +1,37 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-21-194-16
+1. EXECUTIVE SUMMARY
+- CVSS v3 5.3
+- ATTENTION: Exploitable remotely/low attack complexity
+- Vendor: Siemens
+- Equipment: Mendix
+- Vulnerability: Incorrect Authorization
+2. RISK EVALUATION
+Successful exploitation of this vulnerability could allow unauthorized users bypass write permissions to attributes of objects.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+The following Mendix Applications are affected:
+- Mendix Applications using Mendix 7: All versions prior to v7.23.22
+- Mendix Applications using Mendix 8: All versions prior to v8.18.7
+- Mendix Applications using Mendix 9: All versions prior to v9.3.0
+3.2 VULNERABILITY OVERVIEW
+3.2.1 INCORRECT AUTHORIZATION CWE-863
+Write access checks of attributes of an object could be bypassed, if user has write permission to the first attribute of this object.
+CVE-2021-33718 has been assigned to this vulnerability. A CVSS v3 base score of 5.3 has been calculated; the CVSS vector string is (AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Critical Manufacturing
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: Germany
+3.4 RESEARCHER
+Siemens reported this vulnerability to CISA.

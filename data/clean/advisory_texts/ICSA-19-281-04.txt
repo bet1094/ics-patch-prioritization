@@ -1,0 +1,35 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-19-281-04
+1. EXECUTIVE SUMMARY
+- CVSS v3 6.8
+- ATTENTION: Exploitable remotely/low skill level to exploit
+- Vendor: Siemens
+- Equipment: SIMATIC IT Unified Architecture Discrete Manufacturing (UADM)
+- Vulnerability: Use of Hard-coded Cryptographic Key
+2. RISK EVALUATION
+Successful exploitation of this vulnerability could allow an attacker to gain read and write access to the related TeamCenter station.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+The following versions of Siemens SIMATIC IT UADM, a part of the SIMATIC IT manufacturing execution system, are affected:
+- SIMATIC IT UADM: All versions prior to 1.3
+3.2 VULNERABILITY OVERVIEW
+3.2.1 USE OF HARD-CODED CRYPTOGRAPHIC KEY CWE-321
+An authenticated remote attacker could recover a password over Port 1434/TCP, which may be used to gain read/write access to the related TeamCenter station.
+CVE-2019-13929 has been assigned to this vulnerability. A CVSS v3 base score of 6.8 has been assigned; the CVSS vector string is (AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:N/A:N).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Critical Manufacturing
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: Germany
+3.4 RESEARCHER
+Siemens reported this vulnerability to CISA.

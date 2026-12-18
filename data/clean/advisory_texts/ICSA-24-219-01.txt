@@ -1,0 +1,36 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-24-219-01
+1. EXECUTIVE SUMMARY
+- CVSS v4 8.5
+- ATTENTION: Low attack complexity
+- Vendor: Delta Electronics
+- Equipment: DIAScreen
+- Vulnerability: Stack-based Buffer Overflow
+2. RISK EVALUATION
+Successful exploitation of this vulnerability could allow an attacker to cause a stack-based buffer overflow, resulting in execution of arbitrary code.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+The following versions of Delta Electronics DIAScreen visualization software are affected:
+- DIAScreen: Versions prior to 1.4.2
+3.2 Vulnerability Overview
+3.2.1 STACK-BASED BUFFER OVERFLOW CWE-121
+A crafted DPA file could force Delta Electronics DIAScreen to overflow a stack-based buffer, which could allow an attacker to execute arbitrary code.
+CVE-2024-7502 has been assigned to this vulnerability. A CVSS v3.1 base score of 7.8 has been calculated; the CVSS vector string is (AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H).
+A CVSS v4 score has also been calculated for CVE-2024-7502. A base score of 8.5 has been calculated; the CVSS vector string is (CVSS4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Energy
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: Taiwan
+3.4 RESEARCHER
+Natnael Samson (@NattiSamson) working with Trend Micro Zero Day Initiative reported this vulnerability to CISA.

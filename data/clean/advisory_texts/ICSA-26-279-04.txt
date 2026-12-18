@@ -1,0 +1,45 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-26-279-04
+Summary
+Hitachi Energy is aware of RCE (Remote Code Execution) vulnerability in Apache ActiveMQ component of SOI product versions listed in this document. These vulnerabilities can be exploited to carry out various attacks affecting confidentiality, integrity, and availability of the product. Please refer to the Recommended Immediate Actions for information about the mitigation/remediation.
+The following versions of Hitachi Energy SOI are affected:
+- SOI vers:SOI/>=2.0.0|<=2.2.0 (CVE-2026-34197)
+CVSS |
+Vendor |
+Equipment |
+v3 8.8 |
+Hitachi Energy |
+SOI |
+1 Vulnerability |
+Improper Control of Generation of Code ('Code Injection') |
+Background
+- Critical Infrastructure Sectors: Energy
+- Countries/Areas Deployed: Worldwide
+- Company Headquarters Location: Switzerland
+Vulnerabilities
+CVE-2026-34197
+Improper Input Validation, Improper Control of Generation of Code ('Code Injection') vulnerability in Apache ActiveMQ Broker, Apache ActiveMQ used in SOI product. Apache ActiveMQ Classic exposes the Jolokia JMX-HTTP bridge at /api/jolokia/ on the web console. The default Jolokia access policy permits exec operations on all ActiveMQ MBeans (org.apache.activemq:*), including BrokerService.addNetworkConnector(String) and BrokerService.addConnector(String). An authenticated attacker can invoke these operations with a crafted discovery URI that triggers the VM transport's brokerConfig parameter to load a remote Spring XML application context using ResourceXmlApplicationContext. Because Spring's ResourceXmlApplicationContext instantiates all singleton beans before the BrokerService validates the configuration, arbitrary code execution occurs on the broker's JVM through bean factory methods such as Runtime.exec().
+Read More
+1 Affected Product
+SOI Version 2.0.0 to 2.2.0
+Product Status: known_affected
+Relevant CWE: CWE-94 Improper Control of Generation of Code ('Code Injection')
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+8.8 |
+HIGH |
+CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H |

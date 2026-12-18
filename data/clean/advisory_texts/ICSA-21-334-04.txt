@@ -1,0 +1,35 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-21-334-04
+1. EXECUTIVE SUMMARY
+- CVSS v3 7.8
+- ATTENTION: Low attack complexity
+- Vendor: Controlled Electronic Management Systems, Ltd., a subsidiary of Johnson Controls, Inc.
+- Equipment: CEM Systems AC2000
+- Vulnerability: Off-by-one Error
+2. RISK EVALUATION
+Successful exploitation of this vulnerability could allow a local attacker to obtain “super user” access on the underlying Linux operating system.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+The following versions of Controlled Electronic Management Systems Ltd. CEM Systems AC2000, an access control system, are affected:
+- CEM Systems AC2000: All versions prior to Version 10.6
+3.2 VULNERABILITY OVERVIEW
+3.2.1 OFF-BY-ONE ERROR CWE-193
+The affected product has an off-by-one error vulnerability, which may allow an attacker to achieve “super user” access on the operating system.
+CVE-2021-3156 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned; the CVSS vector string is (AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Critical Manufacturing
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: Ireland
+3.4 RESEARCHER
+Johnson Controls, Inc. reported this vulnerability to CISA.

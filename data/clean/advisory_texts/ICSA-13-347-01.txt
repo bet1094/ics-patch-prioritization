@@ -1,0 +1,38 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-13-347-01
+OVERVIEW
+Siemens notified NCCIC/ICS-CERT of a privilege escalation vulnerability in the Siemens COMOS database application. An update has been produced by Siemens and is available to resolve the vulnerability.
+The client application used for accessing the database system might allow authenticated Windows users to elevate their rights in regard to the database access over the COMOS graphical user interface.
+AFFECTED PRODUCTS
+The following Siemens products are affected:
+- All COMOS versions prior to 9.2
+- COMOS 9.2: all versions prior to V092_Upd08_Patch001 (9.2.0.8.1)
+- COMOS 10.0: all versions prior to V100_SP03_Upd01_Patch040 (10.0.3.1.40)
+- COMOS 10.1: all versions prior to V101_Patch002 (10.1.0.0.2)
+IMPACT
+A potential vulnerability in the client application of COMOS might allow privilege escalation in regard to the database access for local authenticated users. Elevated access may allow compromise of the confidentiality, integrity, and availability of the database.
+Impact to individual organizations depends on many factors that are unique to each organization. NCCIC/ICS-CERT recommends that organizations evaluate the impact of this vulnerability based on their operational environment, architecture, and product implementation.
+BACKGROUND
+Siemens is a multinational company headquartered in Munich, Germany.
+COMOS is an object-oriented database system that supports collecting, processing, saving, and distributing information. COMOS is used across many engineering domains, including functional engineering of plans and machines, engineering and design, automation and process control planning, and asset and plant management. COMOS offices are located worldwide in Europe, the Americas, and Asia.
+VULNERABILITY CHARACTERIZATION
+VULNERABILITY OVERVIEW
+IMPROPER PRIVILEGE MANAGEMENTCWE-269: Improper Privilege Management, http://cwe.mitre.org/data/definitions/269.html, Web site last accessed December 13, 2013.
+The vulnerability in the client application of COMOS might allow an attacker privilege escalation to the database using the COMOS graphical user interface. This interface is intended for local authenticated users to access the database through the client application.
+CVE-2013-6840NVD, http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2013-6840, NIST uses this advisory to create the CVE Web site report. This Web site will be active sometime after publication of this advisory.] has been assigned to this vulnerability. A CVSS v2 base score of 7.2 has been assigned; the CVSS vector string is (AV:L/AC:L/Au:N/C:C/I:C/A:C).CVSS Calculator, http://nvd.nist.gov/cvss.cfm?version=2&vector=AV:L/AC:L/Au:N/C:C/I:C/A:C, Web site last accessed December 13, 2013.
+VULNERABILITY DETAILS
+EXPLOITABILITY
+The attacker would need local access as an authenticated user to exploit the vulnerability.
+DIFFICULTY
+An attacker with a low skill would be able to exploit this vulnerability.

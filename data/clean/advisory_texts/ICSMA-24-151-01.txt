@@ -1,0 +1,36 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSMA-24-151-01
+1. EXECUTIVE SUMMARY
+- CVSS v4 9.4
+- ATTENTION: Exploitable remotely
+- Vendor: Baxter
+- Equipment: Welch Allyn Configuration Tool
+- Vulnerability: Insufficiently Protected Credentials
+2. RISK EVALUATION
+Successful exploitation of this vulnerability could lead to the unintended exposure of credentials to unauthorized users.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+The following Baxter (formerly Hillrom and Welch Allyn) products, are affected:
+- Welch Allyn Product Configuration Tool: Versions 1.9.4.1 and prior
+3.2 Vulnerability Overview
+3.2.1 INSUFFICIENTLY PROTECTED CREDENTIALS CWE-522
+Any credentials that were used for authentication or input while using the Welch Allyn Configuration Tool have the potential to be compromised and should be changed immediately.
+CVE-2024-5176 has been assigned to this vulnerability. A CVSS v3.1 base score of 9.6 has been calculated; the CVSS vector string is (AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:L).
+A CVSS v4 score has also been calculated for CVE-2024-5176. A base score of 9.4 has been calculated; the CVSS vector string is (CVSS4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:L/SC:H/SI:H/SA:L).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Healthcare and Public Health
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: United States
+3.4 RESEARCHER
+Baxter reported this vulnerability to CISA.

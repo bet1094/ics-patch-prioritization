@@ -1,0 +1,36 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-17-304-02
+CVSS v3 7.8
+ATTENTION: Low skill level to exploit.
+Vendor: Trihedral Engineering Limited
+Equipment: VTScada
+Vulnerabilities: Improper Access Control, Uncontrolled Search Path Element
+AFFECTED PRODUCTS
+Trihedral Engineering Limited reports that the vulnerability affects the following versions of the VTScada HMI and SCADA software:
+- VTScada 11.3.03 and prior.
+IMPACT
+Successful exploitation of these vulnerabilities may allow execution of arbitrary code.
+CVE-2017-14031 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been calculated; the CVSS vector string is (AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+UNCONTROLLED SEARCH PATH ELEMENT CWE-427
+The program will execute specially crafted malicious dll files placed on the target machine.
+CVE-2017-14029 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been calculated; the CVSS vector string is (AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H).
+RESEARCHER
+Karn Ganeshen and Mark Cross independently discovered these vulnerabilities and reported them to ICS-CERT.
+BACKGROUND
+Critical Infrastructure Sectors: Chemical, Communications, Critical Manufacturing, Energy, Food and Agriculture, Transportation Systems, Water and Wastewater Systems
+Countries/Areas Deployed: North America, Europe
+Company Headquarters Location: Canada
+This product is provided subject to this Notification and this Privacy & Use policy.
+Vendor
+- Trihedral Engineering Limited

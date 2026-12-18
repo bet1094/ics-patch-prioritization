@@ -1,0 +1,81 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-26-239-02
+Summary
+Successful exploitation of these vulnerabilities could allow attackers to execute arbitrary commands or code remotely on affected systems.
+The following versions of All-Line Equipment Company Fuel-Boss are affected:
+- Fuel-Boss V1 Standard >=|<=PHP_7.1.5_7.1.5 (CVE-2018-19518, CVE-2019-11043)
+- Fuel-Boss V1 Portal >=|<=PHP_7.1.5_7.1.5 (CVE-2018-19518, CVE-2019-11043)
+- Fuel-Boss V1 Master/Slave >=|<=PHP_7.1.5_7.1.5 (CVE-2018-19518, CVE-2019-11043)
+- Fuel-Boss V1 Backflush Systems >=|<=PHP_7.1.5_7.1.5 (CVE-2018-19518, CVE-2019-11043)
+CVSS |
+Vendor |
+Equipment |
+Vulnerabilities |
+v3 8.7 |
+All-Line Equipment Company |
+All-Line Equipment Company Fuel-Boss |
+Improper Neutralization of Argument Delimiters in a Command ('Argument Injection'), Buffer Copy without Checking Size of Input ('Classic Buffer Overflow') |
+Background
+- Critical Infrastructure Sectors: Critical Manufacturing, Defense Industrial Base, Emergency Services, Transportation Systems
+- Countries/Areas Deployed: Worldwide
+- Company Headquarters Location: United States
+Vulnerabilities
+CVE-2018-19518
+Fuel-Boss is vulnerable to the University of Washington IMAP Toolkit 2007f on UNIX, used in imap_open() in PHP and other products, launching an rsh command via the imap_rimap and tcp_aopen functions without preventing argument injection, which can allow remote attackers to execute arbitrary OS commands when an untrusted IMAP server name is supplied and rsh has been replaced by a program with different argument semantics such as ssh. This enables attacks through IMAP server names containing a "-oProxyCommand" argument, as well as a stack-based buffer overflow that may allow an attacker to remotely execute arbitrary code.
+Affected Products
+All-Line Equipment Company Fuel-Boss
+Vendor:
+All-Line Equipment Company
+Product Version:
+All-Line Equipment Company Fuel-Boss V1 Standard: >=|<=PHP_7.1.5_7.1.5, All-Line Equipment Company Fuel-Boss V1 Portal: >=|<=PHP_7.1.5_7.1.5, All-Line Equipment Company Fuel-Boss V1 Master/Slave: >=|<=PHP_7.1.5_7.1.5, All-Line Equipment Company Fuel-Boss V1 Backflush Systems: >=|<=PHP_7.1.5_7.1.5
+Product Status:
+known_affected
+Relevant CWE: CWE-88 Improper Neutralization of Argument Delimiters in a Command ('Argument Injection')
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.5 |
+HIGH |
+CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H |
+4.0 |
+7.7 |
+HIGH |
+CVSS:4.0/AV:N/AC:H/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |
+CVE-2019-11043
+Fuel-Boss running versions up to and including PHP 7.1.5 is vulnerable because certain FPM configurations allow the FPM module to write past allocated buffers into space reserved for FCGI protocol data, thereby creating a possible remote code execution condition.
+Affected Products
+All-Line Equipment Company Fuel-Boss
+Vendor:
+All-Line Equipment Company
+Product Version:
+All-Line Equipment Company Fuel-Boss V1 Standard: >=|<=PHP_7.1.5_7.1.5, All-Line Equipment Company Fuel-Boss V1 Portal: >=|<=PHP_7.1.5_7.1.5, All-Line Equipment Company Fuel-Boss V1 Master/Slave: >=|<=PHP_7.1.5_7.1.5, All-Line Equipment Company Fuel-Boss V1 Backflush Systems: >=|<=PHP_7.1.5_7.1.5
+Product Status:
+known_affected
+Relevant CWE: CWE-120 Buffer Copy without Checking Size of Input ('Classic Buffer Overflow')
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+8.7 |
+HIGH |
+CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N |
+4.0 |
+9.4 |
+CRITICAL |
+CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N |

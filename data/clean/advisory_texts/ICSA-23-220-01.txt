@@ -1,0 +1,36 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+​​ICSA-23-220-01
+1. EXECUTIVE SUMMARY
+- ​CVSS v3 7.8
+- ​ATTENTION: low attack complexity
+- ​Vendor: Schneider Electric
+- ​Equipment: IGSS (Interactive Graphical SCADA System)
+- ​Vulnerability: Deserialization of Untrusted Data
+2. RISK EVALUATION
+​Successful exploitation of this vulnerability may allow arbitrary code execution or loss of control of the SCADA system.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+​Schneider Electric reports this vulnerability affects the following IGSS (Interactive Graphical SCADA System) products:
+-
+​IGSS Dashboard (DashBoard.exe): v16.0.0.23130 and prior
+3.2 VULNERABILITY OVERVIEW
+3.2.1 DESERIALIZATION OF UNTRUSTED DATA CWE-502
+​A deserialization of untrusted data vulnerability exists in the Dashboard module that could cause an interpretation of malicious payload data, potentially leading to arbitrary code execution when an attacker gets the user to open a malicious file.
+​CVE-2023-3001 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been calculated; the CVSS vector string is (AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H).
+3.3 BACKGROUND
+- ​CRITICAL INFRASTRUCTURE SECTORS: Commercial Facilities, Critical Manufacturing, Energy
+- ​COUNTRIES/AREAS DEPLOYED: Worldwide
+- ​COMPANY HEADQUARTERS LOCATION: France
+3.4 RESEARCHER
+​Sina Kheirkhah (@SinSinology) of Summoning Team (@SummoningTeam) working with Trend Micro Zero Day Initiative reported this vulnerability to Schneider Electric and CISA.

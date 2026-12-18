@@ -1,0 +1,36 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-25-037-04
+1. EXECUTIVE SUMMARY
+- CVSS v4 8.6
+- Vendor: Trimble
+- Equipment: Cityworks
+- Vulnerability: Deserialization of Untrusted Data
+2. RISK EVALUATION
+Successful exploitation of this vulnerability could allow an authenticated user to perform a remote code execution.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+The following versions of Trimble Cityworks, an asset and work management system, are affected:
+- Cityworks: All versions prior to 15.8.9
+- Cityworks with office companion: All versions prior to 23.10
+3.2 VULNERABILITY OVERVIEW
+3.2.1 DESERIALIZATION OF UNTRUSTED DATA CWE-502
+Trimble Cityworks versions prior to 15.8.9 and Cityworks with office companion versions prior to 23.10 are vulnerable to a deserialization vulnerability. This could allow an authenticated user to perform a remote code execution attack against a customer's Microsoft Internet Information Services (IIS) web server.
+CVE-2025-0994 has been assigned to this vulnerability. A CVSS v3.1 base score of 7.2 has been calculated; the CVSS vector string is (AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H).
+A CVSS v4 score has also been calculated for CVE-2025-0994. A base score of 8.6 has been calculated; the CVSS vector string is (AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Water and Wastewater Systems, Energy, Transportation Systems, Government Services and Facilities, Communications
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: United States
+3.4 RESEARCHER
+Trimble reported this vulnerability to CISA.

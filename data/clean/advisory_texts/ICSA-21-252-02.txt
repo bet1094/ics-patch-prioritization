@@ -1,0 +1,43 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-21-252-02
+1. EXECUTIVE SUMMARY
+- CVSS v3 7.8
+- ATTENTION: Low attack complexity
+- Vendor: Delta Electronics
+- Equipment: DOPSoft 2
+- Vulnerabilities: Stack-based Buffer Overflow, Out-of-Bounds Write, Heap-based Buffer Overflow
+2. UPDATED INFORMATION
+This updated advisory is a follow-up to the original advisory titled ICSA-21-252-02 Delta Electronics DOPSoft 2 that was published September 9, 2021, on the ICS webpage on cisa.gov/ICS.
+3. RISK EVALUATION
+Successful exploitation of these vulnerabilities may allow arbitrary code execution.
+4. TECHNICAL DETAILS
+4.1 AFFECTED PRODUCTS
+The following versions of DOPSoft 2 are affected:
+- DOPSoft 2: Version 2.00.07 and prior
+4.2 VULNERABILITY OVERVIEW
+4.2.1 STACK-BASED BUFFER OVERFLOW CWE-121
+The affected application lacks proper validation of user-supplied data when parsing specific project files. This could lead to a stack-based buffer overflow while trying to copy to a buffer during font string handling. An attacker could leverage this vulnerability to execute code in the context of the current process.
+CVE-2021-38402 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been calculated; the CVSS vector string is (AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H).
+4.2.2 OUT-OF-BOUNDS WRITE CWE-787
+The affected application lacks proper validation of user-supplied data when parsing specific project files. This could result in multiple out-of-bounds write instances. An attacker could leverage this vulnerability to execute code in the context of the current process.
+CVE-2021-38406 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been calculated; the CVSS vector string is (AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H).
+4.2.3 HEAP-BASED BUFFER OVERFLOW CWE-122
+The affected application lacks proper validation of user-supplied data when parsing specific project files. This could result in a heap-based buffer overflow. An attacker could leverage this vulnerability to execute code in the context of the current process.
+CVE-2021-38404 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been calculated; the CVSS vector string is (AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H).
+4.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Critical Manufacturing
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: Taiwan
+4.4 RESEARCHER
+kimiya, working with Trend Micro’s Zero Day Initiative, reported these vulnerabilities to CISA.

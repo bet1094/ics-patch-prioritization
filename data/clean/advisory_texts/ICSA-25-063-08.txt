@@ -1,0 +1,35 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-25-063-08
+1. EXECUTIVE SUMMARY
+- CVSS v4 9.3
+- Vendor: Edimax
+- Equipment: IC-7100 IP Camera
+- Vulnerability: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')
+2. RISK EVALUATION
+Successful exploitation of this vulnerability could allow an attacker to send specially crafted requests to achieve remote code execution on the device.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+The following versions of Edimax products are affected:
+- IC-7100 IP Camera: All versions
+3.2 VULNERABILITY OVERVIEW
+3.2.1 Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') CWE-78
+Edimax IC-7100 does not properly neutralize requests. An attacker can create specially crafted requests to achieve remote code execution on the device
+CVE-2025-1316 has been assigned to this vulnerability. A CVSS v3.1 base score of 9.8 has been calculated; the CVSS vector string is (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).
+A CVSS v4 score has also been calculated for CVE-2025-1316. A base score of 9.3 has been calculated; the CVSS vector string is (AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Commercial Facilities Sector
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: Taiwan
+3.4 RESEARCHER
+Akamai SIRT reported this vulnerability to CISA.

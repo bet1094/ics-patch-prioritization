@@ -1,0 +1,131 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-26-174-06
+Summary
+The following versions of Impact of Linux Kernel vulnerabilities on B&R products are affected:
+- Linux for B&R <=12
+- APROL <APROL-AutoYaST-DVD- V4.4-010.10.260602
+- X20EDS410 /all
+CVSS |
+Vendor |
+Equipment |
+Vulnerabilities |
+v3 7.8 |
+B&R Industrial Automation GmbH |
+Impact of Linux Kernel vulnerabilities on B&R products |
+Incorrect Resource Transfer Between Spheres, Write-what-where Condition, Improper Privilege Management, Out-of-bounds Write, Multiple Releases of Same Resource or Handle |
+Background
+- Critical Infrastructure Sectors: Critical Manufacturing
+- Countries/Areas Deployed: Worldwide
+- Company Headquarters Location: Switzerland
+Vulnerabilities
+CVE-2026-31431
+In the Linux kernel, the following vulnerability has been resolved: crypto: algif_aead - Revert to operating out-of-place This mostly reverts commit 72548b093ee3 except for the copying of the associated data. There is no benefit in operating in-place in algif_aead since the source and destination come from different mappings. Get rid of all the complexity added for in-place operation and just copy the AD directly.
+Affected Products
+Impact of Linux Kernel vulnerabilities on B&R products
+Vendor:
+B&R Industrial Automation GmbH
+Product Version:
+B&R Industrial Automation GmbH Linux for B&R <=12, B&R Industrial Automation GmbH APROL <APROL-AutoYaST-DVD- V4.4-010.10.260602, B&R Industrial Automation GmbH X20EDS410 /all
+Product Status:
+fixed, known_affected
+Relevant CWE: CWE-669 Incorrect Resource Transfer Between Spheres
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.8 |
+HIGH |
+CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H/E:H/RC:C |
+CVE-2026-43284
+In the Linux kernel, the following vulnerability has been resolved: xfrm: esp: avoid in-place decrypt on shared skb frags MSG_SPLICE_PAGES can attach pages from a pipe directly to an skb. TCP marks such skbs with SKBFL_SHARED_FRAG after skb_splice_from_iter(), so later paths that may modify packet data can first make a private copy. The IPv4/IPv6 datagram append paths did not set this flag when splicing pages into UDP skbs. That leaves an ESP-in-UDP packet made from shared pipe pages looking like an ordinary uncloned nonlinear skb. ESP input then takes the no-COW fast path for uncloned skbs without a frag_list and decrypts in place over data that is not owned privately by the skb. Mark IPv4/IPv6 datagram splice frags with SKBFL_SHARED_FRAG, matching TCP. Also make ESP input fall back to skb_cow_data() when the flag is present, so ESP does not decrypt external-ly backed frags in place. Private nonlinear skb frags still use the existing fast path. This intentionally does not change ESP output. In esp_output_head(), the path that appends the ESP trailer to existing skb tailroom without calling skb_cow_data() is not reachable for nonlinear skbs: skb_tailroom() returns zero when skb->data_len is nonzero, while ESP tailen is positive. Thus ESP output will either use the separate destination-frag path or fall back to skb_cow_data().
+Affected Products
+Impact of Linux Kernel vulnerabilities on B&R products
+Vendor:
+B&R Industrial Automation GmbH
+Product Version:
+B&R Industrial Automation GmbH Linux for B&R <=12, B&R Industrial Automation GmbH APROL <APROL-AutoYaST-DVD- V4.4-010.10.260602, B&R Industrial Automation GmbH X20EDS410 /all
+Product Status:
+fixed, known_affected
+Relevant CWE: CWE-123 Write-what-where Condition
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.8 |
+HIGH |
+CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H |
+CVE-2026-46333
+In the Linux kernel, the following vulnerability has been resolved: ptrace: slightly saner 'get_dumpable()' logic The 'dumpability' of a task is fundamentally about the memory image of the task - the concept comes from whether it can core dump or not - and makes no sense when you don't have an associated mm. And almost all users do in fact use it only for the case where the task has a mm pointer. But we have one odd special case: ptrace_may_access() uses 'dumpable' to check various other things entirely independently of the MM (typically explicitly using flags like PTRACE_MODE_READ_FSCREDS). Including for threads that no longer have a VM (and maybe never did, like most kernel threads). It's not what this flag was designed for, but it is what it is. The ptrace code does check that the uid/gid matches, so you do have to be uid-0 to see kernel thread details, but this means that the traditional "drop capabilities" model doesn't make any difference for this all. Make it all make a *bit* more sense by saying that if you don't have a MM pointer, we'll use a cached "last dumpability" flag if the thread ever had a MM (it will be zero for kernel threads since it is never set), and require a proper CAP_SYS_PTRACE capability to override.
+Affected Products
+Impact of Linux Kernel vulnerabilities on B&R products
+Vendor:
+B&R Industrial Automation GmbH
+Product Version:
+B&R Industrial Automation GmbH Linux for B&R <=12, B&R Industrial Automation GmbH APROL <APROL-AutoYaST-DVD- V4.4-010.10.260602, B&R Industrial Automation GmbH X20EDS410 /all
+Product Status:
+fixed, known_affected
+Relevant CWE: CWE-269 Improper Privilege Management
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.1 |
+HIGH |
+CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N |
+CVE-2026-46300
+In the Linux kernel, the following vulnerability has been resolved: net: skbuff: preserve shared-frag marker during coalescing skb_try_coalesce() can attach paged frags from @from to @to. If @from has SKBFL_SHARED_FRAG set, the resulting @to skb can contain the same externally-owned or page-cache-backed frags, but the shared-frag marker is currently lost. That breaks the invariant relied on by later in-place writers. In particular, ESP input checks skb_has_shared_frag() before deciding whether an uncloned nonlinear skb can skip skb_cow_data(). If TCP receive coalescing has moved shared frags into an unmarked skb, ESP can see skb_has_shared_frag() as false and decrypt in place over page-cache backed frags. Propagate SKBFL_SHARED_FRAG when skb_try_coalesce() transfers paged frags. The tailroom copy path does not need the marker because it copies bytes into @to's linear data rather than transferring frag descriptors..
+Affected Products
+Impact of Linux Kernel vulnerabilities on B&R products
+Vendor:
+B&R Industrial Automation GmbH
+Product Version:
+B&R Industrial Automation GmbH Linux for B&R <=12, B&R Industrial Automation GmbH APROL <APROL-AutoYaST-DVD- V4.4-010.10.260602, B&R Industrial Automation GmbH X20EDS410 /all
+Product Status:
+fixed, known_affected
+Relevant CWE: CWE-787 Out-of-bounds Write
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.8 |
+HIGH |
+CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H |
+CVE-2026-43494
+In the Linux kernel, the following vulnerability has been resolved: net/rds: reset op_nents when zerocopy page pin fails When iov_iter_get_pages2() fails in rds_message_zcopy_from_user(), the pinned pages are released with put_page(), and rm->data.op_mmp_znotifier is cleared. But we fail to properly clear rm->data.op_nents. Later when rds_message_purge() is called from rds_sendmsg() the cleanup loop iterates over the incorrectly non zero number of op_nents and frees them again. Fix this by properly resetting op_nents when it should be in rds_message_zcopy_from_user().
+Affected Products
+Impact of Linux Kernel vulnerabilities on B&R products
+Vendor:
+B&R Industrial Automation GmbH
+Product Version:
+B&R Industrial Automation GmbH Linux for B&R <=12, B&R Industrial Automation GmbH APROL <APROL-AutoYaST-DVD- V4.4-010.10.260602, B&R Industrial Automation GmbH X20EDS410 /all
+Product Status:
+fixed, known_affected
+Relevant CWE: CWE-1341 Multiple Releases of Same Resource or Handle
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.8 |
+HIGH |
+CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H |

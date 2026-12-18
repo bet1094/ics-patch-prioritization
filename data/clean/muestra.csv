@@ -1,0 +1,101 @@
+advisory_number,release_date,title,vendors,cvss,en_kev,epss_max,periodo,grupo
+ICSA-25-140-05,2025-05-20,"Siemens Siveillance Video","Siemens",5.5,0,0.00239,antiguo,antiguo_no_kev
+ICSA-16-173-02,2016-06-21,"Schneider Electric PowerLogic PM8ECC Cross-site Scripting Vulnerability","Schneider Electric",6.1,0,0.00906,antiguo,antiguo_no_kev
+ICSA-22-349-11,2022-12-15,"Siemens SIPROTEC 5 Devices","Siemens",5.3,0,0.00718,antiguo,antiguo_no_kev
+ICSA-19-281-04,2019-10-08,"Siemens SIMATIC IT UADM","Siemens",6.8,0,0.01273,antiguo,antiguo_no_kev
+ICSA-24-219-01,2024-08-06,"Delta Electronics DIAScreen","Delta Electronics",8.5,0,0.00424,antiguo,antiguo_no_kev
+ICSA-12-325-01,2012-11-20,"Sinapsi Devices Vulnerabilities","Sinapsi",9.3,0,0.24823,antiguo,antiguo_no_kev
+ICSA-21-348-01,2021-12-14,"Advantech R-SeeNet","Advantech",8.8,0,0.20155,antiguo,antiguo_no_kev
+ICSA-25-317-06,2025-11-13,"Rockwell Automation Studio 5000 Simulation Interface","Rockwell Automation",9.3,0,0.00183,antiguo,antiguo_no_kev
+ICSA-17-304-02,2017-10-31,"Trihedral Engineering Limited VTScada","Trihedral Engineering Limited",7.8,0,0.0093,antiguo,antiguo_no_kev
+ICSA-23-220-01,2023-08-08,"Schneider Electric IGSS","Schneider Electric",7.8,0,0.31861,antiguo,antiguo_no_kev
+ICSMA-24-151-01,2024-05-30,"Baxter Welch Allyn Configuration Tool","Baxter",9.4,0,0.00477,antiguo,antiguo_no_kev
+ICSA-20-308-01,2020-11-03,"WAGO Series 750-88x and 750-352 (Update A)","WAGO",7.5,0,0.01887,antiguo,antiguo_no_kev
+ICSA-25-035-07,2025-02-04,"Schneider Electric Pro-Face GP-Pro EX and Remote HMI (Update A)","Schneider Electric",6.1,0,0.00172,antiguo,antiguo_no_kev
+ICSA-15-076-02,2015-03-17,"Honeywell XL Web Controller Directory Traversal Vulnerability","Honeywell",10.0,0,0.05612,antiguo,antiguo_no_kev
+ICSA-22-216-01,2022-08-04,"Digi ConnectPort X2D","Digi International, Inc.",10.0,0,0.01005,antiguo,antiguo_no_kev
+ICSA-19-029-02,2019-01-29,"Mitsubishi Electric MELSEC-Q Series PLCs (Update B)","Mitsubishi Electric",7.5,0,0.04274,antiguo,antiguo_no_kev
+ICSA-24-086-01,2024-03-26,"Automation-Direct C-MORE EA9 HMI","AutomationDirect",7.5,0,0.00618,antiguo,antiguo_no_kev
+ICSA-21-194-16,2021-07-13,"Siemens Mendix","Siemens",5.3,0,0.00581,antiguo,antiguo_no_kev
+ICSA-25-219-02,2025-08-07,"Johnson Controls FX Server, FX80 and FX90 (Update A)","Johnson Controls Inc.",8.4,0,,antiguo,antiguo_no_kev
+ICSA-17-017-01,2017-01-17,"PHOENIX CONTACT mGuard","PHOENIX CONTACT",9.8,0,0.02428,antiguo,antiguo_no_kev
+ICSA-23-073-04,2023-03-14,"AVEVA Plant SCADA and AVEVA Telemetry Server","AVEVA",9.8,0,0.00678,antiguo,antiguo_no_kev
+ICSA-20-070-06,2020-03-10,"Rockwell Automation MicroLogix Controllers and RSLogix 500 Software","Rockwell Automation",9.8,0,0.04367,antiguo,antiguo_no_kev
+ICSA-24-284-07,2024-10-10,"Siemens JT2Go","Siemens",7.3,0,0.00191,antiguo,antiguo_no_kev
+ICSA-13-347-01,2013-12-13,"Siemens COMOS Privilege Escalation","Siemens",7.2,0,0.00309,antiguo,antiguo_no_kev
+ICSA-18-123-01,2018-05-03,"Lantech IDS 2102","Lantech",9.8,0,0.05736,antiguo,antiguo_no_kev
+ICSA-22-090-06,2022-03-31,"General Electric Renewable Energy MDS Radios","General Electric Renewable Energy",10.0,1,0.96262,antiguo,antiguo_kev
+ICSA-22-167-16,2022-06-16,"Siemens SCALANCE LPE 4903 and SINUMERIK Edge","Siemens",7.8,1,0.94921,antiguo,antiguo_kev
+ICSA-17-094-04,2017-04-04,"Rockwell Automation Stratix 5900","Rockwell Automation",10.0,1,0.99999,antiguo,antiguo_kev
+ICSA-23-355-01,2023-12-21,"FXC AE1021/AE1021PE","FXC",8.0,1,0.50447,antiguo,antiguo_kev
+ICSA-18-107-04,2018-04-17,"Rockwell Automation Stratix and ArmorStratix Switches","Rockwell Automation",9.8,1,0.99479,antiguo,antiguo_kev
+ICSMA-18-058-02,2018-02-27,"Philips Intellispace Portal ISP Vulnerabilities","Philips",6.1,1,0.99999,antiguo,antiguo_kev
+ICSA-25-037-04,2025-02-06,"Trimble Cityworks (Update A)","Trimble",8.6,1,0.31085,antiguo,antiguo_kev
+ICSA-25-063-08,2025-03-04,"Edimax IC-7100 IP Camera","Edimax",9.3,1,0.74482,antiguo,antiguo_kev
+ICSA-14-107-02,2014-04-17,"InduSoft Web Studio Directory Traversal Vulnerability","InduSoft",7.5,1,0.74679,antiguo,antiguo_kev
+ICSMA-20-049-01,2020-02-18,"Spacelabs Xhibit Telemetry Receiver (XTR)","Spacelabs",9.8,1,0.99999,antiguo,antiguo_kev
+ICSA-19-122-03,2019-05-02,"Sierra Wireless AirLink ALEOS (Update B)","Sierra Wireless",9.1,1,0.27059,antiguo,antiguo_kev
+ICSA-24-102-03,2024-04-11,"Siemens RUGGEDCOM APE1808 before V11.0.1","Siemens",6.1,1,0.02542,antiguo,antiguo_kev
+ICSA-23-166-11,2023-06-15,"Siemens SIMATIC S7-1500 TM MFP Linux Kernel","Siemens",9.8,1,0.82612,antiguo,antiguo_kev
+ICSA-21-252-02,2021-09-09,"Delta Electronics DOPSoft 2 (Update A)","Delta Electronics",7.8,1,0.76428,antiguo,antiguo_kev
+ICSA-14-128-01,2014-05-08,"Digi International OpenSSL Vulnerability","Digi International, Inc.",5.0,1,0.99999,antiguo,antiguo_kev
+ICSMA-20-170-01,2020-06-18,"Baxter ExactaMix (Update A)","Baxter",8.1,1,0.93307,antiguo,antiguo_kev
+ICSA-14-269-01A,2014-09-26,"Bash Command Injection Vulnerability (Update A)","Other",10.0,1,0.99999,antiguo,antiguo_kev
+ICSA-18-184-01,2018-07-03,"Rockwell Automation Allen-Bradley Stratix 5950","Rockwell Automation",8.6,1,0.99913,antiguo,antiguo_kev
+ICSA-22-055-02,2022-02-24,"Mitsubishi Electric EcoWebServerIII","Mitsubishi Electric",7.5,1,0.99215,antiguo,antiguo_kev
+ICSA-25-077-02,2025-03-18,"Rockwell Automation Lifecycle Services with VMware","Rockwell Automation",9.4,1,0.01769,antiguo,antiguo_kev
+ICSA-22-270-02,2022-09-27,"Hitachi Energy APM Edge","Hitachi Energy",7.8,1,0.94921,antiguo,antiguo_kev
+ICSA-25-140-07,2025-05-20,"Schneider Electric Galaxy VS, Galaxy VL, Galaxy VXL (Update A)","Schneider Electric",10.0,1,0.98786,antiguo,antiguo_kev
+ICSA-14-105-02A,2014-04-15,"Innominate mGuard OpenSSL HeartBleed Vulnerability (Update A)","Innominate",5.0,1,0.99999,antiguo,antiguo_kev
+ICSA-24-065-01,2024-03-05,"Nice Linear eMerge E3-Series","Nice",10.0,1,0.97081,antiguo,antiguo_kev
+ICSA-21-308-01,2021-11-04,"VISAM VBASE Editor","VISAM",7.4,1,0.25789,antiguo,antiguo_kev
+ICSA-25-282-02,2025-10-09,"Rockwell Automation Lifecycle Services with Cisco","Rockwell Automation",7.7,1,0.39447,antiguo,antiguo_kev
+ICSMA-21-187-01,2021-07-06,"Philips Vue PACS (Update C)","Philips",9.8,1,0.9927,antiguo,antiguo_kev
+ICSA-24-074-11,2024-03-14,"Siemens RUGGEDCOM APE1808 with Fortigate NGFW Devices","Siemens",9.8,1,0.85689,antiguo,antiguo_kev
+ICSA-21-147-02,2021-05-27,"Johnson Controls Sensormatic Electronics VideoEdge","Sensormatic Electronics LLC (Subsidiary of Johnson Controls)",7.8,1,0.99962,antiguo,antiguo_kev
+ICSA-17-208-04,2017-07-27,"Rockwell Automation Allen-Bradley Stratix and ArmorStratix","Rockwell Automation",8.8,1,0.70354,antiguo,antiguo_kev
+ICSA-21-334-04,2021-11-30,"Johnson Controls CEM Systems AC2000","Controlled Electronic Management Systems Ltd (CEM) (Subsidiary of Johnson Controls)",7.8,1,0.99962,antiguo,antiguo_kev
+ICSA-25-203-05,2025-07-22,"Schneider Electric System Monitor Application","Schneider Electric",6.9,1,0.84887,antiguo,antiguo_kev
+ICSA-23-264-05,2023-09-21,"Rockwell Automation Connected Components Workbench","Rockwell Automation",9.6,1,0.63894,antiguo,antiguo_kev
+ICSA-26-225-01,2026-08-13,"AVEVA Enterprise SCADA","AVEVA",7.1,0,0.00571,reciente,reciente_no_kev
+ICSA-26-134-07,2026-05-14,"Siemens SIMATIC","Siemens",7.7,0,0.00166,reciente,reciente_no_kev
+ICSA-26-279-06,2026-10-06,"Hitachi Energy RTU500","Hitachi Energy",9.8,0,0.80689,reciente,reciente_no_kev
+ICSA-26-190-01,2026-07-09,"OpenPLC v3","OpenPLC",9.9,0,0.00616,reciente,reciente_no_kev
+ICSA-26-090-01,2026-03-31,"Anritsu Remote Spectrum Monitor","Anritsu",9.8,0,0.00577,reciente,reciente_no_kev
+ICSA-26-244-06,2026-09-01,"Rockwell Automation Historian ME","Rockwell Automation",8.0,0,0.00312,reciente,reciente_no_kev
+ICSMA-26-083-01,2026-03-24,"Grassroots DICOM (GDCM)","Grassroots",7.5,0,0.00609,reciente,reciente_no_kev
+ICSA-26-148-08,2026-05-28,"XCharge C6","XCharge",9.8,0,0.00266,reciente,reciente_no_kev
+ICSA-26-048-02,2026-02-17,"Delta Electronics ASDA-Soft","Delta Electronics",7.8,0,0.00602,reciente,reciente_no_kev
+ICSA-26-209-02,2026-07-28,"Siemens Mendix Runtime (Update A)","Siemens",9.1,0,,reciente,reciente_no_kev
+ICSA-26-120-04,2026-04-30,"ABB Ability OPTIMAX","ABB",8.1,0,0.00433,reciente,reciente_no_kev
+ICSA-26-265-09,2026-09-22,"OpenPLC Runtime v3","Autonomy Logic",6.1,0,0.00275,reciente,reciente_no_kev
+ICSA-26-176-04,2026-06-25,"Daktronics Controller Firmware","Daktronics",8.1,0,0.0068,reciente,reciente_no_kev
+ICSA-26-071-04,2026-03-12,"Siemens SIMATIC","Siemens",9.6,0,0.00476,reciente,reciente_no_kev
+ICSA-26-225-14,2026-08-13,"Johnson Controls Metasys","Johnson Controls Inc.",8.0,0,0.00396,reciente,reciente_no_kev
+ICSA-26-139-03,2026-05-19,"ScadaBR","ScadaBR",9.1,0,0.02055,reciente,reciente_no_kev
+ICSA-26-036-01,2026-02-05,"TP-Link Systems Inc. VIGI C330I IP Camera","TP-Link Systems Inc.",8.8,0,0.00419,reciente,reciente_no_kev
+ICSA-26-197-07,2026-07-16,"SALTO ProAccess Space","SALTO",6.5,0,0.00311,reciente,reciente_no_kev
+ICSA-26-111-02,2026-04-21,"Siemens RUGGEDCOM CROSSBOW Secure Access Manager Primary","Siemens",8.8,0,0.00417,reciente,reciente_no_kev
+ICSA-26-258-03,2026-09-15,"mySCADA myPRO Manager","mySCADA Technologies",9.8,0,0.00778,reciente,reciente_no_kev
+ICSMA-26-253-02,2026-09-10,"Orthanc DICOM Server","Orthanc",8.1,0,0.0056,reciente,reciente_no_kev
+ICSA-26-167-02,2026-06-16,"Rockwell Automation RSLinx","Rockwell Automation",7.5,0,0.03458,reciente,reciente_no_kev
+ICSA-26-057-04,2026-02-26,"EV2GO EV Charging Platform","EV2GO",9.4,0,0.00932,reciente,reciente_no_kev
+ICSA-26-211-08,2026-07-30,"o6 Automation open62541","o6 Automation GmbH",8.8,0,0.01822,reciente,reciente_no_kev
+ICSA-26-132-05,2026-05-12,"ABB AC500 V3 Stack buffer overflow in Cryptographic Message Syntax","ABB",9.8,0,0.52446,reciente,reciente_no_kev
+ICSA-26-218-01,2026-08-06,"ABB Ability Zenon","ABB",7.8,1,0.83218,reciente,reciente_kev
+ICSA-26-274-01,2026-10-01,"Armatura LLC Armatura One","Armatura LLC",9.8,1,0.99891,reciente,reciente_kev
+ICSA-26-209-04,2026-07-28,"Siemens SIMATIC S7-1500 CPU 1518(F)-4 PN/DP MFP","Siemens",9.8,1,0.36848,reciente,reciente_kev
+ICSA-26-043-06,2026-02-12,"Siemens SINEC OS","Siemens",10.0,1,0.98786,reciente,reciente_kev
+ICSA-26-139-02,2026-05-19,"Siemens RUGGEDCOM APE1808 Devices","Siemens",10.0,1,0.31725,reciente,reciente_kev
+ICSA-26-239-02,2026-08-27,"All-Line Equipment Company Fuel-Boss","All-Line Equipment Company",8.7,1,0.9978,reciente,reciente_kev
+ICSA-26-043-03,2026-02-12,"Siemens COMOS","Siemens",10.0,1,0.09238,reciente,reciente_kev
+ICSA-26-195-02,2026-07-14,"ABB Ability Edgenius","ABB",7.8,1,0.03437,reciente,reciente_kev
+ICSA-26-279-04,2026-10-06,"Hitachi Energy SOI","Hitachi Energy",8.8,1,0.15492,reciente,reciente_kev
+ICSA-26-071-02,2026-03-12,"Siemens RUGGEDCOM APE1808 Devices","Siemens",9.8,1,0.85796,reciente,reciente_kev
+ICSA-26-260-06,2026-09-17,"ABB Ability Edgenius","ABB",7.8,1,0.03437,reciente,reciente_kev
+ICSA-26-134-10,2026-05-14,"Siemens SIMATIC CN 4100","Siemens",9.6,1,0.64413,reciente,reciente_kev
+ICSA-26-076-01,2026-03-17,"CODESYS in Festo Automation Suite","FESTO, CODESYS",9.8,1,0.84887,reciente,reciente_kev
+ICSA-26-265-04,2026-09-22,"Siemens SIPLUS and SIMATIC Products","Siemens",7.8,1,0.03437,reciente,reciente_kev
+ICSA-26-174-06,2026-06-23,"Impact of Linux Kernel vulnerabilities on B&R products","B&R Industrial Automation GmbH",7.8,1,0.03437,reciente,reciente_kev
+ICSA-26-069-02,2026-03-10,"Lantronix EDS3000PS and EDS5000 (Update B)","Lantronix",9.8,1,0.19956,reciente,reciente_kev
+ICSA-26-202-06,2026-07-21,"Siemens CADRA","Siemens",9.8,1,0.51733,reciente,reciente_kev

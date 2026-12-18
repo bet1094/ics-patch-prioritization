@@ -1,0 +1,37 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-25-035-07
+1. EXECUTIVE SUMMARY
+- CVSS v4 6.1
+- ATTENTION: Exploitable remotely
+- Vendor: Schneider Electric
+- Equipment: Pro-face GP-Pro EX and Remote HMI
+- Vulnerability: Improper Enforcement of Message Integrity During Transmission in a Communication Channel
+2. RISK EVALUATION
+Successful exploitation of this vulnerability could allow man-in-the-middle attacks which could result in information disclosure, integrity issues and operational failures.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+The following versions of Pro-face GP-Pro EX and Remote HMI are affected:
+- Pro-face GP-Pro EX: All versions prior to 5.00.100
+- Pro-face Remote HMI: All versions prior to 1.70.000
+3.2 VULNERABILITY OVERVIEW
+3.2.1 IMPROPER ENFORCEMENT OF MESSAGE INTEGRITY DURING TRANSMISSION IN A COMMUNICATION CHANNEL CWE-924
+The affected products are vulnerable to an improper enforcement of message integrity during transmission in a communication channel vulnerability that could cause partial loss of confidentiality, loss of integrity and availability of the HMI when attacker performs man-in-the-middle attack by intercepting the communication.
+CVE-2024-12399 has been assigned to this vulnerability. A CVSS v3.1 base score of 7.1 has been calculated; the CVSS vector string is (AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:H/A:H).
+A CVSS v4 score has also been calculated for CVE-2024-12399. A base score of 6.1 has been calculated; the CVSS vector string is (CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:P/VC:L/VI:H/VA:H/SC:N/SI:N/SA:N).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Energy
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: France
+3.4 RESEARCHER
+Haichuan Xu from the Georgia Institute of Technology reported this vulnerability to Schneider Electric.

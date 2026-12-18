@@ -1,0 +1,54 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-26-190-01
+Summary
+Successful exploitation of this vulnerability could allow an authenticated attacker to write arbitrary files to the filesystem and escalate this into arbitrary native code execution through the normal OpenPLC program compilation process, potentially resulting in code execution as the OpenPLC runtime user.
+The following versions of OpenPLC v3 are affected:
+- OpenPLC v3
+CVSS |
+Vendor |
+Equipment |
+Vulnerabilities |
+v3 9.9 |
+OpenPLC |
+OpenPLC v3 |
+External Control of File Name or Path |
+Background
+- Critical Infrastructure Sectors: Critical Manufacturing, Energy, Transportation Systems, Water and Wastewater
+- Countries/Areas Deployed: Worldwide
+- Company Headquarters Location: United States
+Vulnerabilities
+CVE-2026-14480
+OpenPLC Runtime v3 contains an authenticated arbitrary file write vulnerability in the legacy web UI program‑upload workflow. The application stores an attacker‑supplied filename (prog_file) directly into the Programs.File database field and later uses this value as the destination path for an uploaded file without validating or restricting the path. Because Python os.path.join() honors attacker‑controlled absolute paths, an authenticated user can write arbitrary files anywhere writable by the OpenPLC webserver process. In the default build pipeline, all C++ source files within the OpenPLC runtime core directory are automatically compiled into the executable runtime binary. By writing a malicious .cpp file into this directory, an authenticated attacker can escalate the arbitrary file write into arbitrary native code execution when the operator triggers a normal program compilation and runtime start.
+Affected Products
+OpenPLC v3
+Vendor:
+OpenPLC
+Product Version:
+OpenPLC OpenPLC: v3
+Product Status:
+known_affected
+Relevant CWE: CWE-73 External Control of File Name or Path
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+9.9 |
+CRITICAL |
+CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H |
+4.0 |
+8.7 |
+HIGH |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |

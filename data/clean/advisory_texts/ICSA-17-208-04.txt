@@ -1,0 +1,43 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-17-208-04
+CVSS v3 8.8
+ATTENTION: Remotely exploitable/low skill level to exploit
+Vendor: Rockwell Automation
+Equipment: Allen-Bradley Stratix and ArmorStratix
+Vulnerabilities: SNMP Remote Code Execution Vulnerabilities in Cisco IOS and IOS XE Software
+REPOSTED INFORMATION
+This advisory was originally posted to the NCCIC Portal on July 27, 2017, and is being released to the NCCIC/ICS-CERT web site.
+AFFECTED PRODUCTS
+The following versions of Allen-Bradley Stratix and ArmorStratix switches are affected:
+- All Versions 15.2(5)EA.fc4 and earlier
+- Allen-Bradley Stratix 5400 Industrial Ethernet Switches
+- Allen-Bradley Stratix 5410 Industrial Distribution Switches
+- Allen-Bradley Stratix 5700 and ArmorStratix™ 5700 Industrial Managed Ethernet Switches
+- Allen-Bradley Stratix 8000 Modular Managed Ethernet Switches
+- All Versions 15.6(3)M1 and earlier
+- Allen-Bradley Stratix 5900 Services Router
+- All Versions 15.2(4)EA and earlier
+- Stratix 8300 Modular Managed Ethernet Switches
+IMPACT
+Successful exploitation of these vulnerabilities could allow an authenticated, remote attacker to execute code on an affected system or cause an affected system to crash and reload.
+CVE-2017-6736, CVE-2017-6737, CVE-2017-6738, CVE-2017-6739, CVE-2017-6740, CVE-2017-6741, CVE-2017-6742, CVE-2017-6743 and CVE-2017-6744 have been assigned to these vulnerabilities. A CVSS v3 base score of 8.8 has been assigned; the CVSS vector string is (AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+RESEARCHER
+Cisco discovered these vulnerabilities during internal testing. Rockwell Automation reported these vulnerabilities to ICS-CERT.
+BACKGROUND
+Critical Infrastructure Sectors: Critical Manufacturing, Energy, and Water and Wastewater Systems
+Countries/Areas Deployed: Worldwide
+Company Headquarters Location: Milwaukee, Wisconsin
+This product is provided subject to this Notification and this Privacy & Use policy.
+Vendor
+- Rockwell Automation

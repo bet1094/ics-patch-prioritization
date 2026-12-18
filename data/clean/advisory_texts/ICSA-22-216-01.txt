@@ -1,0 +1,35 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-22-216-01
+1. EXECUTIVE SUMMARY
+- CVSS v3 10.0
+- ATTENTION: Exploitable remotely/low attack complexity
+- Vendor: Digi International, Inc.
+- Equipment: ConnectPort X2D Gateway
+- Vulnerability: Execution with Unnecessary Privileges
+2. RISK EVALUATION
+Successful exploitation of this vulnerability could allow an attacker to execute malicious actions resulting in code execution.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+The following Digi products are affected:
+- Digi ConnectPort X2D Gateway: All firmware versions in devices manufactured prior to January 2020
+3.2 VULNERABILITY OVERVIEW
+3.2.1 EXECUTION WITH UNNECESSARY PRIVILEGES CWE-250
+An attacker may be able to execute malicious actions due to the lack of device access protections and device permissions when using the web application. This could lead to uploading python files which can be later executed.
+CVE-2022-2634 has been assigned to this vulnerability. A CVSS v3 base score of 10.0 has been calculated; the CVSS vector string is (AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Multiple Sectors
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: United States
+3.4 RESEARCHER
+Aarón Flecha of S21sec reported this vulnerability to CISA.

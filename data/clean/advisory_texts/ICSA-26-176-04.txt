@@ -1,0 +1,110 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-26-176-04
+Summary
+Successful exploitation of these vulnerabilities could could provide an unauthenticated user with complete root-level access and control of the system.
+The following versions of Daktronics Controller Firmware are affected:
+- VFC-DMP-5000 <v8.117.x.x
+- VFC-DMP-5000 <v9.43.x.x
+- VFC-DMP-5000 <v10.34.x.x
+- DMP-5000 <v10.34.x.x
+- DMP-5000 <v8.117.x.x
+- DMP-5000 <v9.43.x.x
+- DMP-8000 <v10.34.x.x
+- DMP-8000 <v8.117.x.x
+- DMP-8000 <v9.43.x.x
+CVSS |
+Vendor |
+Equipment |
+Vulnerabilities |
+v3 8.1 |
+Daktronics |
+Daktronics Controller Firmware |
+Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal'), Unrestricted Upload of File with Dangerous Type, Use of Hard-coded Credentials |
+Background
+- Critical Infrastructure Sectors: Commercial Facilities, Information Technology, Emergency Services, Healthcare and Public Health
+- Countries/Areas Deployed: Worldwide
+- Company Headquarters Location: United States
+Vulnerabilities
+CVE-2026-28701
+Various versions of Daktronics Controller Firmware could allow authenticated and unauthenticated remote users to escape the intended directory and enumerate arbitrary file system paths.
+Affected Products
+Daktronics Controller Firmware
+Vendor:
+Daktronics
+Product Version:
+Daktronics VFC-DMP-5000: <v8.117.x.x, Daktronics VFC-DMP-5000: <v9.43.x.x, Daktronics VFC-DMP-5000: <v10.34.x.x, Daktronics DMP-5000: <v10.34.x.x, Daktronics DMP-5000: <v8.117.x.x, Daktronics DMP-5000: <v9.43.x.x, Daktronics DMP-8000: <v10.34.x.x, Daktronics DMP-8000: <v8.117.x.x, Daktronics DMP-8000: <v9.43.x.x
+Product Status:
+known_affected
+Relevant CWE: CWE-22 Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.7 |
+HIGH |
+CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N |
+4.0 |
+9.3 |
+CRITICAL |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |
+CVE-2026-33560
+The DMP-5000 file service exposes authenticated arbitrary file upload functionality. There are exposed endpoints which allows authenticated users to upload files of any type without validation. No file extension filtering or content inspection is enforced which allows executable binaries and scripts to be accepted and written directly to the server.
+Affected Products
+Daktronics Controller Firmware
+Vendor:
+Daktronics
+Product Version:
+Daktronics VFC-DMP-5000: <v8.117.x.x, Daktronics VFC-DMP-5000: <v9.43.x.x, Daktronics VFC-DMP-5000: <v10.34.x.x, Daktronics DMP-5000: <v10.34.x.x, Daktronics DMP-5000: <v8.117.x.x, Daktronics DMP-5000: <v9.43.x.x, Daktronics DMP-8000: <v10.34.x.x, Daktronics DMP-8000: <v8.117.x.x, Daktronics DMP-8000: <v9.43.x.x
+Product Status:
+known_affected
+Relevant CWE: CWE-434 Unrestricted Upload of File with Dangerous Type
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.1 |
+HIGH |
+CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:N |
+4.0 |
+8.4 |
+HIGH |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:H/VA:N/SC:L/SI:H/SA:N |
+CVE-2026-31928
+The DMP-5000 devices are shipped with a default administrative web account with weak authentication controls, which are not required to be changed during initial configuration or operation. Using these accounts provides full system access.
+Affected Products
+Daktronics Controller Firmware
+Vendor:
+Daktronics
+Product Version:
+Daktronics VFC-DMP-5000: <v8.117.x.x, Daktronics VFC-DMP-5000: <v9.43.x.x, Daktronics VFC-DMP-5000: <v10.34.x.x, Daktronics DMP-5000: <v10.34.x.x, Daktronics DMP-5000: <v8.117.x.x, Daktronics DMP-5000: <v9.43.x.x, Daktronics DMP-8000: <v10.34.x.x, Daktronics DMP-8000: <v8.117.x.x, Daktronics DMP-8000: <v9.43.x.x
+Product Status:
+known_affected
+Relevant CWE: CWE-798 Use of Hard-coded Credentials
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+8.1 |
+HIGH |
+CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N |
+4.0 |
+9.3 |
+CRITICAL |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N |

@@ -1,0 +1,14 @@
+# Claves de API: nunca subir
+.env
+node_modules/
+
+# Base de datos SQLite (se reconstruye con los .sql)
+*.db
+data/ics.db/
+
+# Datos crudos descargados (enlaces en data/raw/SOURCES.md)
+data/raw/*
+!data/raw/SOURCES.md
+
+# Notas personales de trabajo
+CLAUDE.md

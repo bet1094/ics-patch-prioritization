@@ -1,0 +1,50 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-26-132-05
+Summary
+ABB became aware of vulnerability in the products versions listed as affected in the advisory. An update is available that resolves publicly reported vulnerability. An attacker who successfully exploited these vulnerabilities could cause a crash, denial-of-service (DoS), or potentially remote code execution.
+The following versions of ABB AC500 V3 Stack Buffer Overflow in Cryptographic Message Syntax are affected:
+- AC500 V3 PM5xxx 3.9.0, 3.9.0_HF1
+CVSS |
+Vendor |
+Equipment |
+Vulnerabilities |
+v3 9.8 |
+ABB |
+ABB AC500 V3 Stack Buffer Overflow in Cryptographic Message Syntax |
+Out-of-bounds Write |
+Background
+- Critical Infrastructure Sectors: Chemical, Critical Manufacturing, Energy, Water and Wastewater
+- Countries/Areas Deployed: Worldwide
+- Company Headquarters Location: Switzerland
+Vulnerabilities
+CVE-2025-15467
+When parsing CMS (Auth)EnvelopedData structures that use AEAD ciphers such as AES-GCM, the IV (Initialization Vector) encoded in the ASN.1 parameters is copied into a fixed-size stack buffer without verifying that its length fits the destination. An attacker can supply a crafted CMS message with an oversized IV, causing a stack-based out-of-bounds write before any authentication or tag verification occurs. Because the overflow occurs prior to authentication, no valid key material is required to trigger it. While exploitability to remote code execution depends on platform and toolchain mitigations, the stack-based write primitive represents a severe risk.
+Affected Products
+ABB AC500 V3 Stack Buffer Overflow in Cryptographic Message Syntax
+Vendor:
+ABB
+Product Version:
+ABB AC500 V3 PM5xxx Firmware Version 3.9.0
+Product Status:
+fixed, known_affected
+Relevant CWE: CWE-787 Out-of-bounds Write
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+9.8 |
+CRITICAL |
+CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C |

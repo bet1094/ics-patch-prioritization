@@ -1,0 +1,40 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-22-270-02
+1. EXECUTIVE SUMMARY
+- CVSS v3 7.8
+- Vendor: Hitachi Energy
+- Equipment: Lumada Asset Performance Management (APM) Edge
+- Vulnerabilities: Out-of-Bounds Write and Improper Authentication
+2. RISK EVALUATION
+Successful exploitation of this vulnerability could allow users to escalate privileges from a user account to root.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+The following versions of APM are affected:
+- Lumada APM Edge Version 1.0
+- Lumada APM Edge Version 2.0
+- Lumada APM Edge Version 3.0
+- Lumada APM Edge Version 4.0
+3.2 VULNERABILITY OVERVIEW
+3.2.1 OUT-OF-BOUNDS WRITE CWE-787
+The affected product is vulnerable to a privilege escalation attack, which could allow an attacker to escalate a user account to root.
+CVE-2021-4034 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been calculated; the CVSS vector string is (AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.2 IMPROPER AUTHENTICATION CWE-287
+The affected product is vulnerable to a privilege escalation attack, which could allow an attacker to bypass the namespace isolation unexpectedly.
+CVE-2022-0492 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been calculated; the CVSS vector string is (AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Energy
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: Switzerland
+3.4 RESEARCHER
+Hitachi Energy reported this vulnerability to CISA.

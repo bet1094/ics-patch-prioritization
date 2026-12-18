@@ -1,0 +1,60 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-26-225-01
+Summary
+Successful exploitation of this vulnerability could allow an attacker to tamper with serialized data, potentially resulting in code execution during deserialization.
+The following versions of AVEVA Enterprise SCADA are affected:
+- Enterprise SCADA 2025 (CVE-2025-7639)
+- Enterprise SCADA >=2024|<=2024_SP1_P01 (CVE-2025-7639)
+- Enterprise SCADA >=2023|<=2023_SP1 (CVE-2025-7639)
+- Enterprise SCADA >=2022|<=2022_SP2_P2 (CVE-2025-7639)
+- Enterprise SCADA <=2021_SP2_P5 (CVE-2025-7639)
+- Enterprise SCADA HMI 2024|2024|R2 (CVE-2025-7639)
+- Enterprise SCADA HMI <=2023_P1 (CVE-2025-7639)
+CVSS |
+Vendor |
+Equipment |
+Vulnerabilities |
+v3 7.1 |
+AVEVA |
+AVEVA Enterprise SCADA |
+Deserialization of Untrusted Data |
+Background
+- Critical Infrastructure Sectors: Critical Manufacturing
+- Countries/Areas Deployed: Worldwide
+- Company Headquarters Location: United Kingdom
+Vulnerabilities
+CVE-2025-7639
+The vulnerability, if exploited, could allow an authenticated miscreant with "DNA Authority - Operator" privilege to tamper with serialized data, potentially resulting in code execution during deserialization under the privilege of Enterprise SCADA security group "DNA Apps".
+Affected Products
+AVEVA Enterprise SCADA
+Vendor:
+AVEVA
+Product Version:
+AVEVA Enterprise SCADA: 2025, AVEVA Enterprise SCADA: >=2024|<=2024_SP1_P01, AVEVA Enterprise SCADA: >=2023|<=2023_SP1, AVEVA Enterprise SCADA: >=2022|<=2022_SP2_P2, AVEVA Enterprise SCADA: <=2021_SP2_P5, AVEVA Enterprise SCADA HMI: 2024|2024_R2, AVEVA Enterprise SCADA HMI: <=2023_P1
+Product Status:
+known_affected
+Relevant CWE: CWE-502 Deserialization of Untrusted Data
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.1 |
+HIGH |
+CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:H/A:H |
+4.0 |
+6.1 |
+MEDIUM |
+CVSS:4.0/AV:N/AC:H/AT:N/PR:L/UI:N/VC:L/VI:H/VA:H/SC:N/SI:N/SA:N |

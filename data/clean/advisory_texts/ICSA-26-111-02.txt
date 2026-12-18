@@ -1,0 +1,50 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-26-111-02
+Summary
+RUGGEDCOM CROSSBOW Secure Access Manager Primary (SAM-P) contains a vulnerability that could allow an attacker to escalate their own privileges. Siemens has released a new version for RUGGEDCOM CROSSBOW Secure Access Manager Primary (SAM-P) and recommends to update to the latest version.
+The following versions of Siemens RUGGEDCOM CROSSBOW Secure Access Manager Primary are affected:
+- RUGGEDCOM CROSSBOW Secure Access Manager Primary (SAM-P) vers:intdot/<5.8 (CVE-2026-27668)
+CVSS |
+Vendor |
+Equipment |
+Vulnerabilities |
+v3 8.8 |
+Siemens |
+Siemens RUGGEDCOM CROSSBOW Secure Access Manager Primary |
+Incorrect Privilege Assignment |
+Background
+- Critical Infrastructure Sectors: Critical Manufacturing
+- Countries/Areas Deployed: Worldwide
+- Company Headquarters Location: Germany
+Vulnerabilities
+CVE-2026-27668
+User Administrators are allowed to administer groups they belong to. This could allow an authenticated User Administrator to escalate their own privileges and grant themselves access to any device group at any access level.
+Affected Products
+Siemens RUGGEDCOM CROSSBOW Secure Access Manager Primary
+Vendor:
+Siemens
+Product Version:
+RUGGEDCOM CROSSBOW Secure Access Manager Primary (SAM-P)
+Product Status:
+known_affected
+Relevant CWE: CWE-266 Incorrect Privilege Assignment
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+8.8 |
+HIGH |
+CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H |

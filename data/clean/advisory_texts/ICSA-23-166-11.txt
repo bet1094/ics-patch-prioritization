@@ -1,0 +1,255 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-23-166-11
+As of January 10, 2023, CISA will no longer be updating ICS security advisories for Siemens product vulnerabilities beyond the initial advisory. For the most up-to-date information on vulnerabilities in this advisory, please see Siemens' ProductCERT Security Advisories (CERT Services | Services | Siemens Global).
+1. EXECUTIVE SUMMARY
+- CVSS v3 9.8
+- Vendor: Siemens ProductCERT
+- Equipment: SIMATIC S7-1500 TM MFP
+- Vulnerabilities: Multiple vulnerabilities
+2. RISK EVALUATION
+Exploitation of these vulnerabilities could lead to denial-of-service, crashing the application, arbitrary code execution, privilege escalation, and expose sensitive information.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+The following products from Siemens are affected:
+- SIMATIC S7-1500 TM MFP - Linux Kernel: All versions
+3.2 VULNERABILITY OVERVIEW
+(Compact list: CVE and CVSS only, descriptions omitted for length.)
+3.2.1 UNCONTROLLED RESOURCE CONSUMPTION CWE-400
+CVE-2021-3759 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.2 IMPROPER ACCESS CONTROL CWE-284
+A vulnerability was found in the fs/inode.c:inode_init_owner() function logic of the LInux kernel that allows local users to create files for the XFS file-system with an unintended group ownership and with group execution and SGID permission bits set, in a scenario where a directory is SGID and belongs to a certain group and is writable by a user who is not a member of this group. This can lead to excessive permissions granted in case when they should not. This vulnerability is similar to the previous CVE-2018-13405 and adds the missed fix for the XFS.
+CVE-2021-4037 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.3 OUT-OF-BOUNDS WRITE CWE-787
+CVE-2021-33655 has been assigned to this vulnerability. A CVSS v3 base score of 6.7 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H).
+3.2.4 INCOMPLETE CLEANUP CWE-459
+CVE-2022-0171 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.5 MISSING RELEASE OF MEMORY AFTER EFFECTIVE LIFETIME CWE-401
+CVE-2022-1012 has been assigned to this vulnerability. A CVSS v3 base score of 8.2 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H).
+3.2.6 USE AFTER FREE CWE-416
+CVE-2022-1184 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.7 IMPROPER NEUTRALIZATION OF SPECIAL ELEMENTS USED IN AN OS COMMAND ('OS COMMAND INJECTION') CWE-78
+CVE-2022-1292 has been assigned to this vulnerability. A CVSS v3 base score of 9.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).
+3.2.8 IMPROPER CERTIFICATE VALIDATION CWE-295
+CVE-2022-1343 has been assigned to this vulnerability. A CVSS v3 base score of 5.3 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N).
+3.2.9 USE OF A BROKEN OR RISKY CRYPTOGRAPHIC ALGORITHM CWE-327
+CVE-2022-1434 has been assigned to this vulnerability. A CVSS v3 base score of 5.9 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N).
+3.2.10 CONCURRENT EXECUTION USING SHARED RESOURCE WITH IMPROPER SYNCHRONIZATION ('RACE CONDITION') CWE-362
+CVE-2022-1462 has been assigned to this vulnerability. A CVSS v3 base score of 6.3 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:H).
+3.2.11 IMPROPER RESOURCE SHUTDOWN OR RELEASE CWE-404
+CVE-2022-1473 has been assigned to this vulnerability. A CVSS v3 base score of 7.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H).
+3.2.12 USE AFTER FREE CWE-416
+CVE-2022-1679 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.13 NULL POINTER DEREFERENCE CWE-476
+CVE-2022-1852 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.14 USE AFTER FREE CWE-416
+CVE-2022-1882 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.15 IMPROPER NEUTRALIZATION OF SPECIAL ELEMENTS USED IN AN OS COMMAND ('OS COMMAND INJECTION') CWE-78
+In addition to the c_rehash shell command injection identified in CVE-2022-1292, further circumstances where the c_rehash script does not properly sanitize shell metacharacters to prevent command injection were found by code review. When the CVE-2022-1292 was fixed it was not discovered that there are other places in the script where the file names of certificates being hashed were possibly passed to a command executed through the shell. This script is distributed by some operating systems in a manner where it is automatically executed. On such operating systems, an attacker could execute arbitrary commands with the privileges of the script. Use of the c_rehash script is considered obsolete and should be replaced by the OpenSSL rehash command line tool.
+CVE-2022-2068 has been assigned to this vulnerability. A CVSS v3 base score of 9.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).
+3.2.16 STACK-BASED BUFFER OVERFLOW CWE-121
+CVE-2022-2078 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.17 INADEQUATE ENCRYPTION STRENGTH CWE-326
+CVE-2022-2097 has been assigned to this vulnerability. A CVSS v3 base score of 5.3 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N).
+3.2.18 NULL POINTER DEREFERENCE CWE-476
+CVE-2022-2153 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.19 OUT-OF-BOUNDS WRITE CWE-787
+CVE-2022-2274 has been assigned to this vulnerability. A CVSS v3 base score of 9.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).
+3.2.20 DOUBLE FREE CWE-415
+CVE-2022-2327 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.21 IMPROPER AUTHENTICATION CWE-287
+CVE-2022-2503 has been assigned to this vulnerability. A CVSS v3 base score of 6.7 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H).
+3.2.22 USE AFTER FREE CWE-416
+CVE-2022-2586 has been assigned to this vulnerability. A CVSS v3 base score of 6.7 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H).
+3.2.23 IMPROPER INPUT VALIDATION CWE-20
+CVE-2022-2588 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.24 IMPROPER INPUT VALIDATION CWE-20
+CVE-2022-2602 has been assigned to this vulnerability. A CVSS v3 base score of 7.0 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.25 IMPROPER RESTRICTION OF COMMUNICATION CHANNEL TO INTENDED ENDPOINTS CWE-923
+CVE-2022-2663 has been assigned to this vulnerability. A CVSS v3 base score of 5.3 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N).
+3.2.26 OUT-OF-BOUNDS READ CWE-125
+CVE-2022-2905 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N).
+3.2.27 CONCURRENT EXECUTION USING SHARED RESOURCE WITH IMPROPER SYNCHRONIZATION ('RACE CONDITION') CWE-362
+CVE-2022-2959 has been assigned to this vulnerability. A CVSS v3 base score of 7.0 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.28 USE AFTER FREE CWE-416
+CVE-2022-2978 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.29 CONCURRENT EXECUTION USING SHARED RESOURCE WITH IMPROPER SYNCHRONIZATION ('RACE CONDITION') CWE-362
+CVE-2022-3028 has been assigned to this vulnerability. A CVSS v3 base score of 7.0 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.30 NULL POINTER DEREFERENCE CWE-476
+CVE-2022-3104 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.31 NULL POINTER DEREFERENCE CWE-476
+CVE-2022-3115 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.32 IMPROPER INPUT VALIDATION CWE-20
+CVE-2022-3169 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.33 CONCURRENT EXECUTION USING SHARED RESOURCE WITH IMPROPER SYNCHRONIZATION ('RACE CONDITION') CWE-362
+CVE-2022-3303 has been assigned to this vulnerability. A CVSS v3 base score of 4.7 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.34 CONCURRENT EXECUTION USING SHARED RESOURCE WITH IMPROPER SYNCHRONIZATION ('RACE CONDITION') CWE-362
+CVE-2022-3521 has been assigned to this vulnerability. A CVSS v3 base score of 5.3 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N/E:P/RL:O/RC:C).
+3.2.35 IMPROPER RESOURCE SHUTDOWN OR RELEASE CWE-404
+CVE-2022-3524 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.36 USE AFTER FREE CWE-416
+CVE-2022-3534 has been assigned to this vulnerability. A CVSS v3 base score of 8.0 has been assigned. The CVSS vector string is (CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.37 IMPROPER RESTRICTION OF OPERATIONS WITHIN THE BOUNDS OF A MEMORY BUFFER CWE-119
+CVE-2022-3545 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.38 IMPROPER RESTRICTION OF OPERATIONS WITHIN THE BOUNDS OF A MEMORY BUFFER CWE-119
+CVE-2022-3564 has been assigned to this vulnerability. A CVSS v3 base score of 7.1 has been assigned. The CVSS vector string is (CVSS:3.1/AV:A/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.39 IMPROPER RESTRICTION OF OPERATIONS WITHIN THE BOUNDS OF A MEMORY BUFFER CWE-119
+CVE-2022-3565 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.40 USE AFTER FREE CWE-416
+CVE-2022-3586 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.41 IMPROPER RESOURCE SHUTDOWN OR RELEASE CWE-404
+CVE-2022-3594 has been assigned to this vulnerability. A CVSS v3 base score of 5.3 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L).
+3.2.42 NULL POINTER DEREFERENCE CWE-476
+CVE-2022-3606 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.43 NULL POINTER DEREFERENCE CWE-476
+CVE-2022-3621 has been assigned to this vulnerability. A CVSS v3 base score of 6.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.44 IMPROPER RESTRICTION OF OPERATIONS WITHIN THE BOUNDS OF A MEMORY BUFFER CWE-119
+CVE-2022-3625 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.45 BUFFER COPY WITHOUT CHECKING SIZE OF INPUT ('CLASSIC BUFFER OVERFLOW') CWE-120
+CVE-2022-3628 has been assigned to this vulnerability. A CVSS v3 base score of 6.6 has been assigned. The CVSS vector string is (CVSS:3.1/AV:P/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.46 MISSING RELEASE OF MEMORY AFTER EFFECTIVE LIFETIME CWE-401
+CVE-2022-3629 has been assigned to this vulnerability. A CVSS v3 base score of 3.3 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L).
+3.2.47 MISSING RELEASE OF MEMORY AFTER EFFECTIVE LIFETIME CWE-401
+CVE-2022-3633 has been assigned to this vulnerability. A CVSS v3 base score of 3.3 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L).
+3.2.48 IMPROPER RESTRICTION OF OPERATIONS WITHIN THE BOUNDS OF A MEMORY BUFFER CWE-119
+CVE-2022-3635 has been assigned to this vulnerability. A CVSS v3 base score of 7.0 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.49 IMPROPER RESOURCE SHUTDOWN OR RELEASE CWE-404
+CVE-2022-3646 has been assigned to this vulnerability. A CVSS v3 base score of 7.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:P/RL:O/RC:C).
+3.2.50 IMPROPER RESTRICTION OF OPERATIONS WITHIN THE BOUNDS OF A MEMORY BUFFER CWE-119
+CVE-2022-3649 has been assigned to this vulnerability. A CVSS v3 base score of 7.0 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.51 USE AFTER FREE CWE-416
+CVE-2022-4095 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.52 IMPROPER LOCKING CWE-667
+CVE-2022-4129 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.53 MISSING RELEASE OF MEMORY AFTER EFFECTIVE LIFETIME CWE-401
+CVE-2022-4139 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.54 INADEQUATE ENCRYPTION STRENGTH CWE-326
+CVE-2022-4304 has been assigned to this vulnerability. A CVSS v3 base score of 5.9 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N).
+3.2.55 DOUBLE FREE CWE-415
+CVE-2022-4450 has been assigned to this vulnerability. A CVSS v3 base score of 5.9 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H).
+3.2.56 NON-EXIT ON FAILED INITIALIZATION CWE-455
+CVE-2022-4662 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.57 USE AFTER FREE CWE-416
+CVE-2022-20421 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.58 CONCURRENT EXECUTION USING SHARED RESOURCE WITH IMPROPER SYNCHRONIZATION ('RACE CONDITION') CWE-362
+CVE-2022-20422 has been assigned to this vulnerability. A CVSS v3 base score of 7.0 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.59 USE AFTER FREE CWE-416
+CVE-2022-20566 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.60 INCORRECT AUTHORIZATION CWE-863
+CVE-2022-20572 has been assigned to this vulnerability. A CVSS v3 base score of 6.7 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H).
+3.2.61 INCOMPLETE CLEANUP CWE-459
+CVE-2022-21123 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N).
+3.2.62 INCOMPLETE CLEANUP CWE-459
+CVE-2022-21125 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N).
+3.2.63 INCOMPLETE CLEANUP CWE-459
+CVE-2022-21166 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N).
+3.2.64 AUTHENTICATION BYPASS BY PRIMARY WEAKNESS CWE-305
+CVE-2022-21505 has been assigned to this vulnerability. A CVSS v3 base score of 6.7 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H).
+3.2.65 MISSING ENCRYPTION OF SENSITIVE DATA CWE-311
+CVE-2022-26373 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N).
+3.2.66 USE AFTER FREE CWE-416
+CVE-2022-32250 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.67 OBSERVABLE DISCREPANCY CWE-203
+CVE-2022-32296 has been assigned to this vulnerability. A CVSS v3 base score of 3.3 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N).
+3.2.68 ACCESS OF RESOURCE USING INCOMPATIBLE TYPE ('TYPE CONFUSION') CWE-843
+An issue was discovered in the Linux kernel through 5.18.9. A type confusion bug in nft_set_elem_init (leading to a buffer overflow) could be used by a local attacker to escalate privileges, a different vulnerability than CVE-2022-32250. (The attacker can obtain root access but must start with an unprivileged user namespace to obtain CAP_NET_ADMIN access.) This can be fixed in nft_setelem_parse_data in net/netfilter/nf_tables_api.c.
+CVE-2022-34918 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.69 MISSING ENCRYPTION OF SENSITIVE DATA CWE-311
+CVE-2022-36123 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.70 OUT-OF-BOUNDS WRITE CWE-787
+CVE-2022-36280 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.71 IMPROPER INPUT VALIDATION CWE-20
+CVE-2022-36879 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.72 IMPROPER INPUT VALIDATION CWE-20
+CVE-2022-36946 has been assigned to this vulnerability. A CVSS v3 base score of 7.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H).
+3.2.73 CONCURRENT EXECUTION USING SHARED RESOURCE WITH IMPROPER SYNCHRONIZATION ('RACE CONDITION') CWE-362
+CVE-2022-39188 has been assigned to this vulnerability. A CVSS v3 base score of 4.7 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.74 UNCONTROLLED RESOURCE CONSUMPTION CWE-400
+CVE-2022-39190 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.75 USE AFTER FREE CWE-416
+CVE-2022-40307 has been assigned to this vulnerability. A CVSS v3 base score of 4.7 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.76 EXPOSURE OF RESOURCE TO WRONG SPHERE CWE-668
+CVE-2022-40768 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N).
+3.2.77 USE AFTER FREE CWE-416
+CVE-2022-41218 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.78 USE AFTER FREE CWE-416
+CVE-2022-41222 has been assigned to this vulnerability. A CVSS v3 base score of 8.1 has been assigned. The CVSS vector string is (CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H/E:P/RL:O/RC:C).
+3.2.79 OUT-OF-BOUNDS WRITE CWE-787
+CVE-2022-41674 has been assigned to this vulnerability. A CVSS v3 base score of 8.1 has been assigned. The CVSS vector string is (CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H).
+3.2.80 CONCURRENT EXECUTION USING SHARED RESOURCE WITH IMPROPER SYNCHRONIZATION ('RACE CONDITION') CWE-362
+CVE-2022-41849 has been assigned to this vulnerability. A CVSS v3 base score of 4.2 has been assigned. The CVSS vector string is (CVSS:3.1/AV:P/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H).
+3.2.81 CONCURRENT EXECUTION USING SHARED RESOURCE WITH IMPROPER SYNCHRONIZATION ('RACE CONDITION') CWE-362
+Users can trigger deadlock in Linux netback driver [This CNA information record relates to multiple CVEs; the text explains which aspects/vulnerabilities correspond to which CVE.] The patch for XSA-392 introduced another issue which might result in a deadlock when trying to free the SKB of a packet dropped due to the XSA-392 handling (CVE-2022-42328). Additionally, when dropping packages for other reasons the same deadlock could occur in case of netpoll being active for the interface the xen-netback driver is connected to (CVE-2022-42329).
+CVE-2022-41850 has been assigned to this vulnerability. A CVSS v3 base score of 4.7 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.82 IMPROPER LOCKING CWE-667
+Guests can trigger deadlock in Linux netback driver This CNA information record relates to multiple CVEs; the text explains which aspects/vulnerabilities correspond to which CVE.] The patch for XSA-392 introduced another issue which might result in a deadlock when trying to free the SKB of a packet dropped due to the XSA-392 handling (CVE-2022-42328). Additionally when dropping packages for other reasons the same deadlock could occur in case of netpoll being active for the interface the xen-netback driver is connected to (CVE-2022-42329).
+CVE-2022-42328 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.83 IMPROPER LOCKING CWE-667
+Guests can trigger deadlock in Linux netback drive. The patch for XSA-392 introduced another issue which might result in a deadlock when trying to free the SKB of a packet dropped due to the XSA-392 handling (CVE-2022-42328). Additionally when dropping packages for other reasons the same deadlock could occur in case of netpoll being active for the interface the xen-netback driver is connected to (CVE-2022-42329).
+CVE-2022-42329 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.84 USE OF UNINITIALIZED VARIABLE CWE-457
+CVE-2022-42432 has been assigned to this vulnerability. A CVSS v3 base score of 4.4 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N).
+3.2.85 USE AFTER FREE CWE-416
+CVE-2022-42703 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.86 USE AFTER FREE CWE-416
+CVE-2022-42719 has been assigned to this vulnerability. A CVSS v3 base score of 8.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).
+3.2.87 USE AFTER FREE CWE-416
+CVE-2022-42720 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.88 LOOP WITH UNREACHABLE EXIT CONDITION ('INFINITE LOOP') CWE-835
+CVE-2022-42721 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.89 NULL POINTER DEREFERENCE CWE-476
+CVE-2022-42722 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.90 ACCESS OF UNINITIALIZED POINTER CWE-824
+CVE-2022-42895 has been assigned to this vulnerability. A CVSS v3 base score of 6.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N).
+3.2.91 USE AFTER FREE CWE-416
+CVE-2022-42896 has been assigned to this vulnerability. A CVSS v3 base score of 8.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).
+3.2.92 OUT-OF-BOUNDS WRITE CWE-787
+CVE-2022-43750 has been assigned to this vulnerability. A CVSS v3 base score of 6.7 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H).
+3.2.93 OUT-OF-BOUNDS WRITE CWE-787
+CVE-2022-47518 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.94 OUT-OF-BOUNDS READ CWE-125
+CVE-2022-47520 has been assigned to this vulnerability. A CVSS v3 base score of 7.1 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H).
+3.2.95 NULL POINTER DEREFERENCE CWE-476
+CVE-2022-47929 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.96 USE AFTER FREE CWE-416
+CVE-2022-47946 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.97 USE AFTER FREE CWE-416
+CVE-2023-0215 has been assigned to this vulnerability. A CVSS v3 base score of 5.9 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H).
+3.2.98 IMPROPER INPUT VALIDATION CWE-20
+CVE-2023-0286 has been assigned to this vulnerability. A CVSS v3 base score of 7.4 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H).
+3.2.99 IMPROPER CERTIFICATE VALIDATION CWE-295
+CVE-2023-0464 has been assigned to this vulnerability. A CVSS v3 base score of 7.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H).
+3.2.100 IMPROPER CERTIFICATE VALIDATION CWE-295
+CVE-2023-0465 has been assigned to this vulnerability. A CVSS v3 base score of 5.3 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N)
+3.2.101 IMPROPER CERTIFICATE VALIDATION CWE-295
+CVE-2023-0466 has been assigned to this vulnerability. A CVSS v3 base score of 5.3 has been assigned. The CVSS vector string is (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N).
+3.2.102 USE AFTER FREE CWE-416
+CVE-2023-0590 has been assigned to this vulnerability. A CVSS v3 base score of 4.7 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.103 ACCESS OF RESOURCE USING INCOMPATIBLE TYPE ('TYPE CONFUSION') CWE-843
+CVE-2023-1077 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H)
+3.2.104 NULL POINTER DEREFERENCE CWE-476
+CVE-2023-1095 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.105 ACCESS OF RESOURCE USING INCOMPATIBLE TYPE ('TYPE CONFUSION') CWE-843
+CVE-2023-23454 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.106 ACCESS OF RESOURCE USING INCOMPATIBLE TYPE ('TYPE CONFUSION') CWE-843
+CVE-2023-23455 has been assigned to this vulnerability. A CVSS v3 base score of 5.5 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+3.2.107 INTEGER OVERFLOW OR WRAPAROUND CWE-190
+CVE-2023-23559 has been assigned to this vulnerability. A CVSS v3 base score of 7.8 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+3.2.108 OUT-OF-BOUNDS READ CWE-125
+CVE-2023-26607 has been assigned to this vulnerability. A CVSS v3 base score of 7.1 has been assigned. The CVSS vector string is (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Multiple
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: Munich, Germany
+3.4 RESEARCHER
+Siemens reported these vulnerabilities to CISA.

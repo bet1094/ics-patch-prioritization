@@ -1,0 +1,33 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-17-017-01
+CVSS V3 9.8
+ATTENTION: Remotely exploitable/low skill level to exploit
+Vendor: PHOENIX CONTACT
+Equipment: mGuard
+Vulnerability: Software update changes password to default
+AFFECTED PRODUCTS
+PHOENIX CONTACT reports that the vulnerability affects the following mGuard products:
+- Only devices that have been updated to Version 8.4.0 are affected.
+IMPACT
+This vulnerability could allow an attacker to log into the system with administrative privileges.
+CVE-2017-5159 has been assigned to this vulnerability. A CVSS v3 base score of 9.8 has been assigned; the CVSS vector string is (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).
+RESEARCHER
+This vulnerability was discovered by PHOENIX CONTACT.
+BACKGROUND
+Critical Infrastructure Sector: Critical Manufacturing
+Countries/Areas Deployed: Worldwide
+Company Headquarters Location: Germany
+This product is provided subject to this Notification and this Privacy & Use policy.
+Vendor
+- PHOENIX CONTACT

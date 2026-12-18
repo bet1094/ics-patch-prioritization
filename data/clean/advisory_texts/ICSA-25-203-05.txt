@@ -1,0 +1,36 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-25-203-05
+1. EXECUTIVE SUMMARY
+- CVSS v3 6.9
+- ATTENTION: Exploitable remotely
+- Vendor: Schneider Electric
+- Equipment: System Monitor Application
+- Vulnerability: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')
+2. RISK EVALUATION
+Successful exploitation of this vulnerability could allow an attacker to execute untrusted code.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+Schneider Electric reports the following products are affected:
+- System Monitor application in Harmony Industrial PC series: All versions
+- System Monitor application in Pro-face Industrial PC series: All versions
+3.2 Vulnerability Overview
+3.2.1 IMPROPER NEUTRALIZATION OF INPUT DURING WEB PAGE GENERATION ('CROSS-SITE SCRIPTING') CWE-79
+In jQuery versions greater than or equal to 1.0.3 and before 3.5.0, passing HTML containing
+CVE-2020-11023 has been assigned to this vulnerability. A CVSS v3.1 base score of 6.9 has been calculated; the CVSS vector string is (CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Commercial Facilities, Critical Manufacturing, Energy
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: France
+3.4 RESEARCHER
+Schneider Electric CPCERT reported this vulnerability to CISA.

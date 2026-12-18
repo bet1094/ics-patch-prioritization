@@ -1,0 +1,41 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-25-219-02
+1. EXECUTIVE SUMMARY
+- CVSS v4 8.4
+- ATTENTION: Exploitable remotely/low attack complexity
+- Vendor: Johnson Controls Inc.
+- Equipment: FX Server, FX80 and FX90
+- Vulnerability: Dependency on Vulnerable Third-Party Component
+2. RISK EVALUATION
+Successful exploitation of this vulnerability could allow an attacker to compromise the device's configuration files.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+The following Johnson Controls products are affected:
+- FX80: FX 14.10.10 and prior
+- FX80: FX 14.14.1 and prior
+- FX90: FX 14.10.10 and prior
+- FX90: FX 14.14.1 and prior
+- FX Server: FX 14.10.10 and prior
+- FX Server: FX 14.14.1 and prior
+3.2 VULNERABILITY OVERVIEW
+3.2.1 DEPENDENCY ON VULNERABLE THIRD-PARTY COMPONENT CWE-1395
+The affected product is vulnerable to a vulnerable third-party component, which could allow an attacker to compromise device configuration files.
+CVE-2025-43867 has been assigned to this vulnerability. A CVSS v3.1 base score of 7.7 has been calculated; the CVSS vector string is (AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N).
+A CVSS v4 score has also been calculated for CVE-2025-43867. A base score of 8.4 has been calculated; the CVSS vector string is (AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:H/SC:H/SI:N/SA:N).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Critical Manufacturing, Commercial Facilities, Government Facilities, Transportation Systems, Energy
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: Ireland
+3.4 RESEARCHER
+Johnson Controls reported this vulnerability to CISA.

@@ -1,0 +1,54 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-26-265-09
+Summary
+Successful exploitation of this vulnerability could allow an attacker to hijack session cookies and issue state-changing requests as an operator which would allow the attacker to control the programmable logic controller and the physical processes it drives.
+The following versions of OpenPLC Runtime v3 are affected:
+- OpenPLC 3 (CVE-2026-88020)
+CVSS |
+Vendor |
+Equipment |
+Vulnerabilities |
+v3 6.1 |
+Autonomy Logic |
+OpenPLC Runtime v3 |
+Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') |
+Background
+- Critical Infrastructure Sectors: Critical Manufacturing, Energy, Transportation Systems, Water and Wastewater Systems
+- Countries/Areas Deployed: Worldwide
+- Company Headquarters Location: United States
+Vulnerabilities
+CVE-2026-88020
+The affected product is susceptible to an improper neutralization of input during web page generation vulnerability when the web interface attempts to route the program based on a query string parameter with no encoding.
+Affected Products
+OpenPLC Runtime v3
+Vendor:
+Autonomy Logic
+Product Version:
+Autonomy Logic OpenPLC: 3
+Product Status:
+known_affected
+Relevant CWE: CWE-79 Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+6.1 |
+MEDIUM |
+CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N |
+4.0 |
+5.3 |
+MEDIUM |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N |

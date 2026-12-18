@@ -1,0 +1,54 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-26-167-02
+Summary
+Successful exploitation of this vulnerability can lead to a denial of service, where the application will become unresponsive and will not recover on its own.
+The following versions of RSLinx Classic Third-Party Vulnerability are affected:
+- RSLinx Classic <=4.50.00 (CVE-2020-13573)
+CVSS |
+Vendor |
+Equipment |
+Vulnerabilities |
+v3 7.5 |
+Rockwell Automation |
+RSLinx Classic Third-Party Vulnerability |
+Out-of-bounds Read |
+Background
+- Critical Infrastructure Sectors: Critical Manufacturing, Energy, Food and Agriculture, Water and Wastewater
+- Countries/Areas Deployed: Worldwide
+- Company Headquarters Location: United States
+Vulnerabilities
+CVE-2020-13573
+The affected product is vulnerable to a stack-based buffer overflow, which may allow an attacker to remotely execute arbitrary code.
+Affected Products
+RSLinx Classic Third-Party Vulnerability
+Vendor:
+Rockwell Automation
+Product Version:
+Rockwell Automation RSLinx Classic: <=4.50.00
+Product Status:
+known_affected
+Relevant CWE: CWE-125 Out-of-bounds Read
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.5 |
+HIGH |
+CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H |
+4.0 |
+8.7 |
+HIGH |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N |

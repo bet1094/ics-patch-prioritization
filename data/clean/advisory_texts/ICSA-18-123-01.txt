@@ -1,0 +1,39 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-18-123-01
+1. EXECUTIVE SUMMARY
+-
+CVSS v3 9.8
+- ATTENTION: Exploitable remotely/low skill level to exploit.
+- Vendor: Lantech
+- Equipment: IDS 2102
+- Vulnerabilities: Improper Input Validation, Stack-based Buffer Overflow
+2. RISK EVALUATION
+Successful exploitation of these vulnerabilities could allow an attacker to execute arbitrary code on the system through crafting malicious input.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+The following versions of IDS 2102, an Ethernet device server, are affected:
+- IDS 2102 versions 2.0 and prior.
+3.2 VULNERABILITY OVERVIEW
+3.2.1 IMPROPER INPUT VALIDATION CWE-20
+Nearly all input fields allow for arbitrary input on the device.
+CVE-2018-8869 has been assigned to this vulnerability. A CVSS v3 base score of 9.8 has been calculated; the CVSS vector string is (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).
+3.2.2 STACK-BASED BUFFER OVERFLOW CWE-121
+A stack-based buffer overflow vulnerability has been identified which may allow remote code execution.
+CVE-2018-8865 has been assigned to this vulnerability. A CVSS v3 base score of 9.8 has been calculated; the CVSS vector string is (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).
+3.3 BACKGROUND
+- Critical Infrastructure Sectors: Critical Manufacturing
+- Countries/Areas Deployed: North America, Europe, Australia, and China
+- Company Headquarters Location: Taiwan
+3.4 RESEARCHER
+Florian Adamsky reported these vulnerabilities to NCCIC.

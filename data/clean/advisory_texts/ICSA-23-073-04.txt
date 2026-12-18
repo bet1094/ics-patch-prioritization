@@ -1,0 +1,36 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-23-073-04
+1. EXECUTIVE SUMMARY
+- CVSS v3 9.8
+- ATTENTION: Exploitable remotely/low attack complexity
+- Vendor: AVEVA
+- Equipment: AVEVA Plant SCADA and AVEVA Telemetry Server
+- Vulnerability: Improper Authorization
+2. RISK EVALUATION
+Successful exploitation of this vulnerability could allow an unauthenticated user to read data, cause a denial of service, and tamper with alarm states.
+3. TECHNICAL DETAILS
+3.1 AFFECTED PRODUCTS
+The following versions of AVEVA Plant SCADA and AVEVA Telemetry Server are affected:
+- AVEVA Plant SCADA 2023, AVEVA Plant SCADA 2020R2 Update 10 and all prior versions.
+- AVEVA Telemetry Server 2020 R2 SP1 and all prior versions
+3.2 VULNERABILITY OVERVIEW
+3.2.1 IMPROPER AUTHORIZATION CWE-285
+The listed versions of AVEVA Plant SCADA and AVEVA Telemetry Server contain an improper authorization vulnerability, which if exploited, could allow an unauthenticated user to remotely read data, cause a denial-of-service condition, and tamper with alarm states.
+CVE-2023-1256 has been assigned to this vulnerability. A CVSS v3 base score of 9.8 has been calculated; the CVSS vector string is (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).
+3.3 BACKGROUND
+- CRITICAL INFRASTRUCTURE SECTORS: Critical Manufacturing
+- COUNTRIES/AREAS DEPLOYED: Worldwide
+- COMPANY HEADQUARTERS LOCATION: United Kingdom
+3.4 RESEARCHER
+UK's National Cyber Security Centre (NCSC) reported this vulnerability to AVEVA.

@@ -1,0 +1,187 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-26-069-02
+Summary
+Successful exploitation of these vulnerabilities could allow an attacker to bypass authentication and execute code with root-level privileges.
+The following versions of Lantronix EDS3000PS and EDS5000 (Update B) are affected:
+- EDS5000 series <=2.1.0.0R3 (CVE-2025-67034, CVE-2025-67035, CVE-2025-67036, CVE-2025-67037, CVE-2025-67038)
+- EDS3000PS series <=3.1.0.0R2 (CVE-2025-67039, CVE-2025-70082, CVE-2025-67041)
+- G520 series <2.6.0.4R6 (CVE-2025-67034, CVE-2025-67036, CVE-2025-67037, CVE-2025-67038)
+- X300 series <2.6.0.4R6 (CVE-2025-67034, CVE-2025-67036, CVE-2025-67037, CVE-2025-67038)
+- E210 series <3.21.0.0R1 (CVE-2025-67038)
+- E220 series <3.21.0.0R1 (CVE-2025-67038)
+CVSS |
+Vendor |
+Equipment |
+v3 9.8 |
+Lantronix |
+EDS5000 series |
+3 Vulnerabilities |
+Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection'), Authentication Bypass Using an Alternate Path or Channel, Unverified Password Change |
+Background
+- Critical Infrastructure Sectors: Communications, Information Technology, Critical Manufacturing
+- Countries/Areas Deployed: Worldwide
+- Company Headquarters Location: United States
+Vulnerabilities
+CVE-2025-67034
+An issue was discovered in Lantronix X300, G520, and EDS5000 where an authenticated attacker can inject OS commands into the "name" parameter when deleting SSL credentials through the management interface. Injected commands are executed with root privileges.
+Read More
+3 Affected Products
+Lantronix EDS5000 series: <=2.1.0.0R3
+Product Status: known_affected
+Relevant CWE: CWE-78 Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.2 |
+HIGH |
+CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H |
+4.0 |
+8.6 |
+HIGH |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |
+CVE-2025-67035
+An issue was discovered in Lantronix EDS5000 2.1.0.0R3. The SSH Client and SSH Server pages are affected by multiple OS injection vulnerabilities due to missing sanitization of input parameters. An attacker can inject arbitrary commands in delete actions of various objects, such as server keys, users, and known hosts. Commands are executed with root privileges.
+Read More
+4 Affected Products
+Lantronix EDS5000 series: <=2.1.0.0R3
+Product Status: known_affected
+Relevant CWE: CWE-78 Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.2 |
+HIGH |
+CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H |
+4.0 |
+8.6 |
+HIGH |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |
+CVE-2025-67036
+An issue was discovered in Lantronix EDS5000, G520, and X300 where the Log Info page allows users to see log files by specifying their names. Due to a missing sanitization in the file name parameter, an authenticated attacker can inject arbitrary OS commands that are executed with root privileges.
+Read More
+7 Affected Products
+Lantronix EDS5000 series: <=2.1.0.0R3
+Product Status: known_affected
+Relevant CWE: CWE-78 Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.2 |
+HIGH |
+CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H |
+4.0 |
+8.6 |
+HIGH |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |
+CVE-2025-67037
+An issue was discovered in Lantronix EDS5000, G520, and X300 where an authenticated attacker can inject OS commands into the "tunnel" parameter when killing a tunnel connection. Injected commands are executed with root privileges.
+Read More
+10 Affected Products
+Lantronix EDS5000 series: <=2.1.0.0R3
+Product Status: known_affected
+Relevant CWE: CWE-78 Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.2 |
+HIGH |
+CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H |
+4.0 |
+8.6 |
+HIGH |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |
+CVE-2025-67038
+An issue was discovered in Lantronix EDS5000, G520, X300, E210, and E220 where the HTTP RPC module executes a shell command to write logs when user's authentication fails. The username is directly concatenated with the command without any sanitization. This allow attackers to inject arbitrary OS commands into the username parameter. Injected commands are executed with root privileges.
+Read More
+15 Affected Products
+Lantronix EDS5000 series: <=2.1.0.0R3
+Product Status: known_affected
+Relevant CWE: CWE-78 Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+9.8 |
+CRITICAL |
+CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H |
+4.0 |
+9.3 |
+CRITICAL |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |
+CVE-2025-67039
+An issue was discovered in Lantronix EDS3000PS 3.1.0.0R2. The authentication on management pages can be bypassed by appending a specific suffix to the URL and by sending an Authorization header that uses "admin" as the username.
+Read More
+16 Affected Products
+Lantronix EDS5000 series: <=2.1.0.0R3
+Product Status: known_affected
+Relevant CWE: CWE-288 Authentication Bypass Using an Alternate Path or Channel
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+9.8 |
+CRITICAL |
+CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H |
+4.0 |
+9.3 |
+CRITICAL |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |
+CVE-2025-70082
+The administrator password can be changed without knowledge of the current password. When chained with an authentication bypass vulnerability, this issue may allow unauthenticated attackers to modify the administrator password.
+Read More
+17 Affected Products
+Lantronix EDS5000 series: <=2.1.0.0R3
+Product Status: known_affected
+Relevant CWE: CWE-620 Unverified Password Change
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+2.7 |
+LOW |
+CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:L/A:N |
+4.0 |
+5.1 |
+MEDIUM |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N |
+CVE-2025-67041
+An issue was discovered in Lantronix EDS3000PS 3.1.0.0R2. The host parameter of the TFTP client in the Filesystem Browser page is not properly sanitized. This can be exploited to escape from the original command and execute an arbitrary one with root privileges.
+Read More
+18 Affected Products
+Lantronix EDS5000 series: <=2.1.0.0R3
+Product Status: known_affected
+Relevant CWE: CWE-78 Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.2 |
+HIGH |
+CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H |
+4.0 |
+8.6 |
+HIGH |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |

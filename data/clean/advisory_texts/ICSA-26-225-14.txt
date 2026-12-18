@@ -1,0 +1,57 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-26-225-14
+Summary
+Successful exploitation of this vulnerability could allow a low-privilege user or attacker to inject a persistent malicious payload via a crafted URL that executes in the context of other users' sessions, including administrators, potentially leading to session hijacking and unauthorized access.
+The following versions of Johnson Controls Metasys are affected:
+- Metasys 12 vers:all/* (CVE-2026-34491)
+- Metasys 13 vers:all/* (CVE-2026-34491)
+- Metasys 14
+- Metasys 15
+CVSS |
+Vendor |
+Equipment |
+Vulnerabilities |
+v3 8 |
+Johnson Controls Inc |
+Johnson Controls Metasys |
+Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') |
+Background
+- Critical Infrastructure Sectors: Critical Manufacturing, Commercial Facilities, Government Services and Facilities, Transportation Systems, Energy
+- Countries/Areas Deployed: Worldwide
+- Company Headquarters Location: Ireland
+Vulnerabilities
+CVE-2026-34491
+A low-privilege user can inject a malicious XSS payload into the Metasys UI via a crafted URL. The payload persists across logins and executes in the browser context of other users, including administrators.
+Affected Products
+Johnson Controls Metasys
+Vendor:
+Johnson Controls Inc
+Product Version:
+Johnson Controls Inc Metasys 12: vers:all/*, Johnson Controls Inc Metasys 13: vers:all/*, Johnson Controls Inc Metasys 14: <v14.1.5, Johnson Controls Inc Metasys 15: <v15.0.1
+Product Status:
+known_affected
+Relevant CWE: CWE-79 Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+8 |
+HIGH |
+CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H |
+4.0 |
+8.6 |
+HIGH |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |

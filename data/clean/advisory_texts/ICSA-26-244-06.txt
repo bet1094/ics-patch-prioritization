@@ -1,0 +1,79 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-26-244-06
+Summary
+Successful exploitation of these vulnerabilities could crash the device being accessed; an out-of-bounds write condition may allow remote code execution.
+The following versions of Rockwell Automation Historian ME are affected:
+- Series B 5.202 (CVE-2025-12768, CVE-2026-12661)
+- Series C 7.101 (CVE-2025-12768, CVE-2026-12661)
+CVSS |
+Vendor |
+Equipment |
+Vulnerabilities |
+v3 8 |
+Rockwell Automation |
+Rockwell Automation Historian ME |
+Out-of-bounds Write, Stack-based Buffer Overflow |
+Background
+- Critical Infrastructure Sectors: Chemical, Critical Manufacturing, Food and Agriculture, Healthcare and Public Health, Water and Wastewater Systems
+- Countries/Areas Deployed: Worldwide
+- Company Headquarters Location: United States
+Vulnerabilities
+CVE-2025-12768
+A security issue exists within FactoryTalk Historian Machine Edition. An attacker with low-level authentication could exploit this vulnerability to achieve remote code execution on the affected device.
+Affected Products
+Rockwell Automation Historian ME
+Vendor:
+Rockwell Automation
+Product Version:
+Rockwell Automation Series B: 5.202, Rockwell Automation Series C: 7.101
+Product Status:
+known_affected
+Relevant CWE: CWE-787 Out-of-bounds Write
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+8 |
+HIGH |
+CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H |
+4.0 |
+8.6 |
+HIGH |
+CVSS:4.0/AV:A/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |
+CVE-2026-12661
+A denial-of-service security issue exists within FactoryTalk Historian Machine Edition. A network adjacent attacker who is authenticated could send crafted requests to the web interface, resulting in buffer overflow conditions that may cause the device to crash and become unresponsive.
+Affected Products
+Rockwell Automation Historian ME
+Vendor:
+Rockwell Automation
+Product Version:
+Rockwell Automation Series B: 5.202, Rockwell Automation Series C: 7.101
+Product Status:
+known_affected
+Relevant CWE: CWE-121 Stack-based Buffer Overflow
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+4.5 |
+MEDIUM |
+CVSS:3.1/AV:A/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H |
+4.0 |
+4.8 |
+MEDIUM |
+CVSS:4.0/AV:A/AC:L/AT:N/PR:H/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N |

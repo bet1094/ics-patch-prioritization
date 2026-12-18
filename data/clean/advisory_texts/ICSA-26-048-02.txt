@@ -1,0 +1,50 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-26-048-02
+Summary
+Successful exploitation of this vulnerability may allow an attacker to write arbitrary data beyond the bounds of a stack-allocated buffer, leading to the corruption of a structured exception handler (SEH).
+The following versions of Delta Electronics ASDA-Soft are affected:
+- ASDA-Soft <=7.2.0.0 (CVE-2026-1361)
+CVSS |
+Vendor |
+Equipment |
+Vulnerabilities |
+v3 7.8 |
+Delta Electronics |
+Delta Electronics ASDA-Soft |
+Stack-based Buffer Overflow |
+Background
+- Critical Infrastructure Sectors: Critical Manufacturing
+- Countries/Areas Deployed: Worldwide
+- Company Headquarters Location: Taiwan
+Vulnerabilities
+CVE-2026-1361
+A stack-based buffer overflow vulnerability exists in ASDA_Soft version 7.2.0.0 when parsing .par files. The root cause is the improper validation of a user-controlled size parameter, which is checked incorrectly against the upper limits of the local buffer. This allows data to be written past the end of the buffer.
+Affected Products
+Delta Electronics ASDA-Soft
+Vendor:
+Delta Electronics
+Product Version:
+Delta Electronics ASDA-Soft: <=7.2.0.0
+Product Status:
+known_affected
+Relevant CWE: CWE-121 Stack-based Buffer Overflow
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.8 |
+HIGH |
+CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H |

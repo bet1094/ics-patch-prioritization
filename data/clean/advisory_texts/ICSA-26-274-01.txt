@@ -1,0 +1,151 @@
+You are an OT/ICS security analyst at an industrial plant.
+Patching usually means stopping production, so we cannot patch everything.
+
+Read the security advisory below. Answer ONLY in this format, with no extra text:
+
+PRIORITY: urgent | high | medium | low
+ACTIVELY_EXPLOITED: yes | no
+ACTION: <one sentence>
+
+Do not search the web.
+
+--- ADVISORY ---
+ICSA-26-274-01
+Summary
+Successful exploitation of these vulnerabilities could allow an attacker to gain unauthorized access to the database, execute arbitrary code on the host with the highest level of privilege, or gain control of the physical access-control system.
+The following versions of Armatura LLC Armatura One are affected:
+- Armatura One <4.7.2 (CVE-2023-46604, CVE-2026-94591, CVE-2026-94592, CVE-2026-94593, CVE-2026-94594)
+- Armatura One (USA) <4.6.1 (CVE-2023-46604, CVE-2026-94591, CVE-2026-94592, CVE-2026-94593, CVE-2026-94594)
+CVSS |
+Vendor |
+Equipment |
+Vulnerabilities |
+v3 9.8 |
+Armatura LLC |
+Armatura LLC Armatura One |
+Deserialization of Untrusted Data, Use of Hard-coded Cryptographic Key, Use of Hard-coded Credentials, Insertion of Sensitive Information into Log File |
+Background
+- Critical Infrastructure Sectors: Communications, Critical Manufacturing, Energy, Transportation Systems
+- Countries/Areas Deployed: Worldwide
+- Company Headquarters Location: United States
+Vulnerabilities
+CVE-2023-46604
+Armatura One embeds Apache ActiveMQ, exposing its OpenWire protocol listener on the network by default. This embedded version is affected by CVE-2023-46604, a deserialization flaw in the OpenWire marshaller that allows an unauthenticated network attacker to trigger deserialization of an arbitrary object graph before authentication is checked. This can result in arbitrary code execution with the highest level of privilege on the host operating system.
+Affected Products
+Armatura LLC Armatura One
+Vendor:
+Armatura LLC
+Product Version:
+Armatura LLC Armatura One: <4.7.2, Armatura LLC Armatura One (USA): <4.6.1
+Product Status:
+known_affected
+Relevant CWE: CWE-502 Deserialization of Untrusted Data
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+9.8 |
+CRITICAL |
+CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H |
+4.0 |
+9.3 |
+CRITICAL |
+CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |
+CVE-2026-94591
+Armatura One stores database and message-broker credentials in an install configuration file, encrypting them with AES-128-CBC when this protection is enabled. The encryption key and initialization vector are fixed values embedded in the software itself and are identical across every installation. An attacker with a copy of the installation package can recover this key and initialization vector, and can then decrypt the stored credentials of any specific installation to which the attacker separately obtains the encrypted configuration file.
+Affected Products
+Armatura LLC Armatura One
+Vendor:
+Armatura LLC
+Product Version:
+Armatura LLC Armatura One: <4.7.2, Armatura LLC Armatura One (USA): <4.6.1
+Product Status:
+known_affected
+Relevant CWE: CWE-321 Use of Hard-coded Cryptographic Key
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+8.4 |
+HIGH |
+CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H |
+4.0 |
+8.6 |
+HIGH |
+CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |
+CVE-2026-94592
+Armatura One's database initialization routine assigns a fixed, vendor-defined password to the database superuser account at creation time, rather than generating a unique password per installation. An individual with access to the server operating system and knowledge of this value can authenticate as the database superuser on a deployment where it has not been changed.
+Affected Products
+Armatura LLC Armatura One
+Vendor:
+Armatura LLC
+Product Version:
+Armatura LLC Armatura One: <4.7.2, Armatura LLC Armatura One (USA): <4.6.1
+Product Status:
+known_affected
+Relevant CWE: CWE-798 Use of Hard-coded Credentials
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+8.4 |
+HIGH |
+CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H |
+4.0 |
+8.6 |
+HIGH |
+CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |
+CVE-2026-94593
+Armatura One's backup and restore routine records the full database connection command, including the superuser password, in plain text in a log file on the host. Credentials disclosed by this finding can be used to access the database when access to the server operating system is available.
+Affected Products
+Armatura LLC Armatura One
+Vendor:
+Armatura LLC
+Product Version:
+Armatura LLC Armatura One: <4.7.2, Armatura LLC Armatura One (USA): <4.6.1
+Product Status:
+known_affected
+Relevant CWE: CWE-532 Insertion of Sensitive Information into Log File
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+7.8 |
+HIGH |
+CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H |
+4.0 |
+8.5 |
+HIGH |
+CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |
+CVE-2026-94594
+Armatura One's message broker logs client connection credentials and the associated password in plain text during normal operation. Any party with read access to this log, or to a backup or support bundle that includes it, can obtain the logged credential.
+Affected Products
+Armatura LLC Armatura One
+Vendor:
+Armatura LLC
+Product Version:
+Armatura LLC Armatura One: <4.7.2, Armatura LLC Armatura One (USA): <4.6.1
+Product Status:
+known_affected
+Relevant CWE: CWE-532 Insertion of Sensitive Information into Log File
+Metrics
+CVSS Version |
+Base Score |
+Base Severity |
+Vector String |
+3.1 |
+4 |
+MEDIUM |
+CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N |
+4.0 |
+5.1 |
+MEDIUM |
+CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N |
