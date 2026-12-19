@@ -10,6 +10,8 @@ with CVSS ≥ 9. Does that rule point to the vulnerabilities attackers actually 
 **Result.** In 3,996 CISA ICS advisories, 94.5 % of the "critical" ones (CVSS ≥ 9)
 have no confirmed exploitation in CISA KEV. A rule based on EPSS ≥ 0.1 patches
 501 advisories instead of 1,100 and covers 90.4 % of the exploited ones (CVSS ≥ 9: 52.6 %).
+With the same number of patches, EPSS still wins: at 501 patches CVSS catches 18–47 exploited
+advisories (EPSS: 103); at 1,100, EPSS catches 110 of 114 (CVSS: 60).
 
 **Data quality.** 20 SQL rules check the data. One of them found a CISA typo
 that hid an advisory with an EPSS score of 0.975.
@@ -46,6 +48,19 @@ Quise saber si esa regla apunta a las vulnerabilidades que los atacantes usan de
 |---|---:|---:|---:|---:|---:|
 | CVSS ≥ 9 | 1.100 | 60 | 1.040 | 54 | 52,6 % |
 | EPSS ≥ 0,1 | 501 | 103 | 398 | 11 | 90,4 % |
+
+- **Con el mismo número de parches, EPSS sigue ganando** ([`sql/06_equal_budget.sql`](sql/06_equal_budget.sql)).
+  Las reglas de arriba no parchean lo mismo (1.100 frente a 501), así que repetí la comparación
+  dando a cada puntuación el presupuesto de la otra:
+
+| Presupuesto | Elegidos por CVSS más alto: en KEV | Elegidos por EPSS más alto: en KEV |
+|---|---:|---:|
+| 501 avisos | 18–47 (33,8 de media) | **103** (90,4 %) |
+| 1.100 avisos | 60 (52,6 %) | **110** (96,5 %) |
+
+  El rango de CVSS sale de los empates: para llegar a 501 hay que elegir 246 de los 452 avisos
+  con CVSS 9,8, y no hay un criterio objetivo para decidir cuáles. Ni el mejor desempate posible
+  (47) llega a la mitad de lo que consigue EPSS. El 33,8 es el valor esperado con un desempate al azar.
 
 **Lo que le diría a un jefe de planta:**
 parchear primero lo que está en KEV y después lo que tiene EPSS alto.
@@ -111,13 +126,13 @@ se mantienen como tests de regresión.
 - **EPSS no es independiente de KEV.** EPSS usa datos de explotación, así que parte de su ventaja es esperable.
 - **El CVSS es por aviso**, no por CVE.
 - EPSS cambia cada día. Estos resultados son de una sola fecha.
-- **Las dos reglas no parchean el mismo número de avisos** (1.100 frente a 501).
-  Compararlas con el mismo número de parches está pendiente.
+- **Empates en CVSS.** Con el mismo presupuesto, el resultado de CVSS depende de cómo se desempate
+  dentro del grupo de 9,8; por eso se da como rango.
 
 ## Cómo reproducirlo
 
 Python 3, sin paquetes extra. El script reconstruye `data/ics_project.db`,
-ejecuta `sql/02` → `03` → `04` → `05` en ese orden y muestra las cifras clave.
+ejecuta `sql/02` → `03` → `04` → `05` → `06` en ese orden y muestra las cifras clave.
 
 ```bash
 cd data/raw
@@ -135,6 +150,8 @@ python scripts/build_db.py
 - Comprobado el 2026-12-19: con estos archivos el script da todas las cifras de la
   comparación de reglas (CVSS ≥ 9: 1.100 / 60 / 54 / 52,6 %; EPSS ≥ 0,1: 501 / 103 / 11 / 90,4 %),
   la misma muestra de 100 avisos y las 20 reglas de calidad (19 pasan, 1 es solo de monitorización).
+  La comparación con el mismo presupuesto se contrastó además con 500 desempates al azar:
+  media 33,7 (SQL: 33,8), todos dentro del rango 18–47.
 
 ## Archivos
 
@@ -144,6 +161,7 @@ sql/02_clean.sql             tablas limpias: kev, epss, ics, ics_cve
 sql/03_verify.sql            tabla por aviso, H4 y comparación de reglas
 sql/04_sample.sql            Parte 2: muestra estratificada de 100 avisos
 sql/05_data_quality.sql      reglas de calidad, historial de ejecuciones y puntuación
+sql/06_equal_budget.sql      comparación de reglas con el mismo número de parches
 sql/05a_migrate_dq.sql       migración única de la primera base de datos
 scripts/build_db.py          reconstruye la base de datos desde los archivos crudos
 scripts/fetch_advisories.js  Parte 2: descarga el texto de los avisos
