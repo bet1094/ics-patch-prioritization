@@ -118,9 +118,9 @@ python scripts/build_db.py
   migration of the first database. The script does not need them.
 - KEV: I downloaded it from cisa.gov on 2026-10-13. The command uses CISA's
   official copy on GitHub, at the version with the same 1,739 rows.
-- Checked: with these files the script gives the same KEV numbers as this README
-  (3,996 advisories; CVSS ≥ 9: 1,100 / 60 / 54 / 52.6 %) and the same
-  100-advisory sample.
+- Checked on 2026-12-19: with these files the script gives every number in the
+  rule comparison (CVSS ≥ 9: 1,100 / 60 / 54 / 52.6 %; EPSS ≥ 0.1: 501 / 103 / 11 / 90.4 %),
+  the same 100-advisory sample, and all 20 data quality rules (19 pass, 1 is monitoring only).
 
 ## Repository
 
@@ -270,9 +270,9 @@ python scripts/build_db.py
   única de la primera base de datos. El script no los necesita.
 - KEV: lo descargué de cisa.gov el 2026-10-13. El comando usa la copia oficial
   de CISA en GitHub, en la versión con las mismas 1.739 filas.
-- Comprobado: con estos archivos el script da las mismas cifras de KEV que este
-  README (3.996 avisos; CVSS ≥ 9: 1.100 / 60 / 54 / 52,6 %) y la misma muestra
-  de 100 avisos.
+- Comprobado el 2026-12-19: con estos archivos el script da todas las cifras de la
+  comparación de reglas (CVSS ≥ 9: 1.100 / 60 / 54 / 52,6 %; EPSS ≥ 0,1: 501 / 103 / 11 / 90,4 %),
+  la misma muestra de 100 avisos y las 20 reglas de calidad (19 pasan, 1 es solo de monitorización).
 
 ## Repositorio
 
