@@ -1,17 +1,18 @@
 {
-  "name": "ics-ai-verification",
+  "name": "ics-patch-prioritization",
   "version": "1.0.0",
-  "description": "**Part 1 of 2.** CVSS vs EPSS vs real exploitation in 3,996 CISA ICS advisories.",
-  "main": "index.js",
+  "description": "Part 2 scripts: send CISA ICS advisories to two AI models and save their answers.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "fetch": "node scripts/fetch_advisories.js",
+    "run-ai": "node scripts/run_ai.mjs"
   },
   "keywords": [],
-  "author": "",
+  "author": "Betzabeth Querales",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
     "@anthropic-ai/sdk": "^1.12.0",
     "openai": "^7.62.0"
-  }
+  },
+  "private": true
 }
