@@ -125,13 +125,23 @@ python scripts/build_db.py
 ## Repository
 
 ```
-sql/01_explore.sql   exploration queries and results
-sql/02_clean.sql     clean tables: kev, epss, ics, ics_cve
-sql/03_verify.sql    advisory table, H4 and rule comparison
-sql/05_data_quality.sql  data quality rules, run history and scorecard
-cleaning_log.md      every cleaning decision
-hypotheses.md        hypotheses and thresholds, set in advance
-figures/             results chart
+sql/01_explore.sql        exploration queries and results
+sql/02_clean.sql          clean tables: kev, epss, ics, ics_cve
+sql/03_verify.sql         advisory table, H4 and rule comparison
+sql/04_sample.sql         Part 2: stratified sample of 100 advisories
+sql/05_data_quality.sql   data quality rules, run history and scorecard
+sql/05a_migrate_dq.sql    one-off migration of the first database
+scripts/build_db.py       rebuilds the database from the raw files
+scripts/fetch_advisories.js  Part 2: downloads the advisory texts
+scripts/run_ai.mjs        Part 2: sends each advisory to the two AI models
+prompts/prompt_v1.md      Part 2: the prompt, fixed before the test
+data/COLUMNS.md           columns kept from each source, and why
+data/clean/               Part 2: sample, advisory texts, AI answers
+data/raw/SOURCES.md       download links and versions
+cleaning_log.md           every cleaning decision
+hypotheses.md             hypotheses and thresholds
+figures/                  results chart (PNG and HTML)
+package.json              Node dependencies for the Part 2 scripts
 ```
 
 Raw data are not included. Download links are in `data/raw/SOURCES.md`.
@@ -263,6 +273,10 @@ python scripts/build_db.py
 - Comprobado: con estos archivos el script da las mismas cifras de KEV que este
   README (3.996 avisos; CVSS ≥ 9: 1.100 / 60 / 54 / 52,6 %) y la misma muestra
   de 100 avisos.
+
+## Repositorio
+
+La lista de archivos está en la sección *Repository* de la versión en inglés.
 
 ## Parte 2 (en curso, sin resultados todavía)
 
