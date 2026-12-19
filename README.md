@@ -100,6 +100,28 @@ Rules and results: [sql/05_data_quality.sql](sql/05_data_quality.sql).
 - **CVSS is per advisory**, not per CVE (it comes from the source file).
 - EPSS changes every day. These results are for one date only.
 
+## How to reproduce
+
+Python 3, no extra packages. The script rebuilds `data/ics_project.db`,
+runs `sql/02` → `03` → `04` → `05` in that order and prints the key numbers.
+
+```bash
+cd data/raw
+curl -O https://raw.githubusercontent.com/icsadvprj/ICS-Advisory-Project/7a2ffcf/ICS-CERT_ADV/CISA_ICS_ADV_Master.csv
+curl -O https://raw.githubusercontent.com/cisagov/kev-data/be330da604b41a3b29c84b3f0a0122d6d2167417/known_exploited_vulnerabilities.csv
+curl -O https://epss.empiricalsecurity.com/epss_scores-2026-10-12.csv.gz
+cd ../..
+python scripts/build_db.py
+```
+
+- `01_explore.sql` is exploration only, and `05a_migrate_dq.sql` was a one-off
+  migration of the first database. The script does not need them.
+- KEV: I downloaded it from cisa.gov on 2026-10-13. The command uses CISA's
+  official copy on GitHub, at the version with the same 1,739 rows.
+- Checked: with these files the script gives the same KEV numbers as this README
+  (3,996 advisories; CVSS ≥ 9: 1,100 / 60 / 54 / 52.6 %) and the same
+  100-advisory sample.
+
 ## Repository
 
 ```
@@ -219,6 +241,28 @@ se mantienen como tests de regresión.
 - **EPSS no es independiente de KEV.** EPSS usa datos de explotación, así que parte de su ventaja es esperable.
 - **El CVSS es por aviso**, no por CVE.
 - EPSS cambia cada día. Estos resultados son de una sola fecha.
+
+## Cómo reproducirlo
+
+Python 3, sin paquetes extra. El script reconstruye `data/ics_project.db`,
+ejecuta `sql/02` → `03` → `04` → `05` en ese orden y muestra las cifras clave.
+
+```bash
+cd data/raw
+curl -O https://raw.githubusercontent.com/icsadvprj/ICS-Advisory-Project/7a2ffcf/ICS-CERT_ADV/CISA_ICS_ADV_Master.csv
+curl -O https://raw.githubusercontent.com/cisagov/kev-data/be330da604b41a3b29c84b3f0a0122d6d2167417/known_exploited_vulnerabilities.csv
+curl -O https://epss.empiricalsecurity.com/epss_scores-2026-10-12.csv.gz
+cd ../..
+python scripts/build_db.py
+```
+
+- `01_explore.sql` es solo exploración y `05a_migrate_dq.sql` fue una migración
+  única de la primera base de datos. El script no los necesita.
+- KEV: lo descargué de cisa.gov el 2026-10-13. El comando usa la copia oficial
+  de CISA en GitHub, en la versión con las mismas 1.739 filas.
+- Comprobado: con estos archivos el script da las mismas cifras de KEV que este
+  README (3.996 avisos; CVSS ≥ 9: 1.100 / 60 / 54 / 52,6 %) y la misma muestra
+  de 100 avisos.
 
 ## Parte 2 (en curso, sin resultados todavía)
 
