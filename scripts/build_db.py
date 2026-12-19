@@ -29,7 +29,7 @@ DB = ROOT / "data" / "ics_project.db"
 
 # Order matters. 01_explore.sql only reads (exploration) and 05a_migrate_dq.sql
 # was a one-off migration of the hand-built database: neither is needed here.
-SQL_STEPS = ["02_clean.sql", "03_verify.sql", "04_sample.sql", "05_data_quality.sql"]
+SQL_STEPS = ["02_clean.sql", "03_verify.sql", "04_sample.sql", "05_data_quality.sql", "06_equal_budget.sql"]
 
 # Rows loaded in the original database (data/raw/SOURCES.md).
 EXPECTED = {"ics_raw": 4067, "kev_raw": 1739, "epss_raw": 385989}
@@ -98,6 +98,10 @@ def main():
             f" SELECT SUM(p), SUM(p * en_kev), SUM((1 - p) * en_kev), SUM(en_kev) FROM r"
         ).fetchone()
         print(f"   {rule:<12} patch {a:,}  in KEV {hit}  missed {miss}  KEV coverage {100 * hit / tot:.1f} %")
+    print("   same number of patches (sql/06_equal_budget.sql):")
+    for regla, k, _, _, _, lo, hi, exp in q("SELECT * FROM mismo_presupuesto"):
+        rng = f"{lo}" if lo == hi else f"{lo}-{hi}, expected {exp}"
+        print(f"     {regla:<14} patch {k:,}  in KEV {rng}")
     print(f"   sample (Part 2): {q('SELECT COUNT(*) FROM muestra').fetchone()[0]} advisories")
     print("   data quality scorecard:")
     for row in q("SELECT * FROM v_scorecard"):
