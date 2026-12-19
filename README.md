@@ -1,172 +1,32 @@
 # Which industrial patches really matter?
 
-**Part 1 of 2.** CVSS vs EPSS vs real exploitation in 3,996 CISA ICS advisories.
+*Where data and metrics mislead: here, the "patch everything with CVSS ≥ 9" rule.*
 
-*Versión en español más abajo.*
+![CVSS ≥ 9 vs EPSS ≥ 0.1: advisories to patch and KEV coverage](figures/part1_chart.png)
 
-![Results](figures/part1_chart.png)
+**Question.** A plant cannot patch everything, so many teams patch every vulnerability
+with CVSS ≥ 9. Does that rule point to the vulnerabilities attackers actually use?
 
-## The problem
+**Result.** In 3,996 CISA ICS advisories, 94.5 % of the "critical" ones (CVSS ≥ 9)
+have no confirmed exploitation in CISA KEV. A rule based on EPSS ≥ 0.1 patches
+501 advisories instead of 1,100 and covers 90.4 % of the exploited ones (CVSS ≥ 9: 52.6 %).
 
-In a plant, you can't patch everything.
-Updating a PLC or a SCADA server often means stopping production.
-So teams need a rule to decide what to patch first.
+**Data quality.** 20 SQL rules check the data. One of them found a CISA typo
+that hid an advisory with an EPSS score of 0.975.
 
-A common rule is: **patch everything with CVSS ≥ 9.**
-I wanted to know if that rule points to the vulnerabilities that attackers actually use.
+**How.** SQLite and SQL. To reproduce: `python scripts/build_db.py` (steps below).
 
-## Key findings
-
-- **94.5% of "critical" ICS advisories (CVSS ≥ 9) have no confirmed exploitation.**
-  Only 60 of 1,100 are in CISA's Known Exploited Vulnerabilities (KEV) catalog.
-- The CVSS rule also **misses almost half** of the exploited advisories (54 of 114).
-- A rule based on EPSS (exploit probability) does better on both counts:
-
-| Rule | Advisories to patch | In KEV | Patched with no confirmed exploitation | Exploited but missed | KEV coverage |
-|---|---:|---:|---:|---:|---:|
-| CVSS ≥ 9 | 1,100 | 60 | 1,040 | 54 | 52.6% |
-| EPSS ≥ 0.1 | 501 | 103 | 398 | 11 | 90.4% |
-
-**What I would tell a plant manager:**
-patch KEV first, then high EPSS.
-With these data, that means fewer than half the patch stops,
-and 90% of the advisories with confirmed attacks are covered.
-
-## How I did it
-
-1. **Data.** Three public sources, joined by CVE:
-   - [ICS Advisory Project](https://github.com/icsadvprj/ICS-Advisory-Project): CISA ICS advisories (vendor, CVE list, CVSS).
-   - [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog): CVEs with confirmed exploitation.
-   - [EPSS](https://www.first.org/epss/): probability of exploitation in the next 30 days.
-2. **Tools.** SQLite (DB Browser) and SQL. Charts in HTML/CSS.
-3. **Cleaning.** Dates converted from M/D/YYYY to ISO. CVSS converted from text to numbers.
-   Comma-separated CVE lists split into rows with a recursive CTE.
-   28 rows without a real CVE removed. Two CISA typos in CVE IDs fixed.
-   Every change is logged in [cleaning_log.md](cleaning_log.md).
-4. **Unit of analysis.** One row per advisory.
-   An advisory counts as "exploited" if at least one of its CVEs is in KEV.
-   EPSS = the highest score among its CVEs.
-5. **Hypotheses first.** Hypotheses and thresholds were written before looking at the results:
-   [hypotheses.md](hypotheses.md). The dates come from my working notes;
-   this repository was first published on 2026-12-18, so git history cannot prove them.
-
-Cut-off date: **2026-10-12** (KEV filtered to this date, EPSS scores from this day).
-Versions and download links: [data/raw/SOURCES.md](data/raw/SOURCES.md).
-
-## Data quality layer
-
-I turned my cleaning log into 20 formal rules across five dimensions:
-completeness, validity, consistency, uniqueness and accuracy.
-Rules are versioned and every run is stored.
-So a better score means better data, not a changed rule.
-One rule was revised after the first run, and both versions are kept.
-
-The first run found a CISA typo my manual cleaning had missed:
-`CVE-2013-521` instead of `CVE-2013-5211`.
-The malformed ID matched nothing in EPSS.
-So an advisory with an exploitation probability of 0.975
-(top 0.1% of all CVEs scored by EPSS) was invisible to the EPSS rule.
-Fixing it moved that rule from 500 advisories to 501.
-
-It also flagged 10 advisories, published within five weeks of 2021,
-whose text severity does not match their CVSS band.
-That is a defect in the source, not in my cleaning.
-My analysis uses the CVSS number, so the results are not affected.
-
-**Before and after cleaning.** Only real defects in the source are counted.
-
-| Real defect | Before | Base | Rate | After | Found by |
-|---|---:|---:|---:|---:|---|
-| Rows with no real CVE (`CVE-NA`, `SeeSSB-439005`) | 28 | 4,067 rows | 0.69% | 0 | Manual exploration |
-| CISA typo in ICSA-24-030-05 | 1 | 13,910 pairs | 0.007% | 0 | Manual exploration |
-| CISA typo in ICSA-14-051-04 (hid EPSS 0.975) | 1 | 13,910 pairs | 0.007% | 0 | **Rule V2** |
-| Non-numeric CVSS (`Not Applicable` / `Not Assigned`) | 21 | 4,067 rows | 0.52% | 1 | Manual exploration |
-| Invalid rows in EPSS (comment and header) | 2 | 385,989 rows | 0.0005% | 0 | Manual exploration |
-
-20 of the 21 non-numeric CVSS rows are also `CVE-NA` rows, so they left with them.
-The one left is a real missing value (`NULL`), counted by rule C1.
-
-Format rules (dates, data types) are not run on the raw data.
-They would measure the conversion to the target schema, not the quality of the source.
-Rules that always returned zero (duplicates, value ranges, KEV cut-off, referential integrity)
-are kept as regression tests.
-
-Rules and results: [sql/05_data_quality.sql](sql/05_data_quality.sql).
-
-## Limitations
-
-- **Not in KEV ≠ never exploited.** KEV only lists confirmed cases. Some "unnecessary" stops may not be unnecessary.
-- **EPSS is not independent of KEV.** EPSS uses exploitation data, so part of its advantage is expected.
-- **CVSS is per advisory**, not per CVE (it comes from the source file).
-- EPSS changes every day. These results are for one date only.
-
-## How to reproduce
-
-Python 3, no extra packages. The script rebuilds `data/ics_project.db`,
-runs `sql/02` → `03` → `04` → `05` in that order and prints the key numbers.
-
-```bash
-cd data/raw
-curl -O https://raw.githubusercontent.com/icsadvprj/ICS-Advisory-Project/7a2ffcf/ICS-CERT_ADV/CISA_ICS_ADV_Master.csv
-curl -O https://raw.githubusercontent.com/cisagov/kev-data/be330da604b41a3b29c84b3f0a0122d6d2167417/known_exploited_vulnerabilities.csv
-curl -O https://epss.empiricalsecurity.com/epss_scores-2026-10-12.csv.gz
-cd ../..
-python scripts/build_db.py
-```
-
-- `01_explore.sql` is exploration only, and `05a_migrate_dq.sql` was a one-off
-  migration of the first database. The script does not need them.
-- KEV: I downloaded it from cisa.gov on 2026-10-13. The command uses CISA's
-  official copy on GitHub, at the version with the same 1,739 rows.
-- Checked on 2026-12-19: with these files the script gives every number in the
-  rule comparison (CVSS ≥ 9: 1,100 / 60 / 54 / 52.6 %; EPSS ≥ 0.1: 501 / 103 / 11 / 90.4 %),
-  the same 100-advisory sample, and all 20 data quality rules (19 pass, 1 is monitoring only).
-
-## Repository
-
-```
-sql/01_explore.sql        exploration queries and results
-sql/02_clean.sql          clean tables: kev, epss, ics, ics_cve
-sql/03_verify.sql         advisory table, H4 and rule comparison
-sql/04_sample.sql         Part 2: stratified sample of 100 advisories
-sql/05_data_quality.sql   data quality rules, run history and scorecard
-sql/05a_migrate_dq.sql    one-off migration of the first database
-scripts/build_db.py       rebuilds the database from the raw files
-scripts/fetch_advisories.js  Part 2: downloads the advisory texts
-scripts/run_ai.mjs        Part 2: sends each advisory to the two AI models
-prompts/prompt_v1.md      Part 2: the prompt, fixed before the test
-data/COLUMNS.md           columns kept from each source, and why
-data/clean/               Part 2: sample, advisory texts, AI answers
-data/raw/SOURCES.md       download links and versions
-cleaning_log.md           every cleaning decision
-hypotheses.md             hypotheses and thresholds
-figures/                  results chart (PNG and HTML)
-package.json              Node dependencies for the Part 2 scripts
-```
-
-Raw data are not included. Download links are in `data/raw/SOURCES.md`.
-
-## Part 2 (in progress, no results yet)
-
-Many teams already ask an AI chatbot what to patch first.
-In Part 2 I give ChatGPT and Claude only the advisory text,
-and check their answers against KEV and EPSS.
-So far: a 100-advisory sample (`sql/04_sample.sql`) and answers for 11 of them
-(`data/clean/ai_labels.csv`). No conclusions until the sample is complete.
-Do they repeat CVSS? Do they invent "active exploitation"?
+*Part 1 of 2. Full version in Spanish below.*
 
 ---
 
-*Betzabeth Querales · Data analyst · MSc Data Analytics (VIU)*
+# Versión en español
 
----
----
-
-# ¿Qué parches industriales importan de verdad?
+*Dónde engañan los datos y las métricas: aquí, la regla "parchear todo lo que tenga CVSS ≥ 9".*
 
 **Parte 1 de 2.** CVSS frente a EPSS frente a explotación real en 3.996 avisos ICS de CISA.
 
-## El problema
+## Pregunta de negocio
 
 En una planta no se puede parchear todo.
 Actualizar un PLC o un servidor SCADA suele exigir parar la producción.
@@ -175,7 +35,7 @@ Por eso los equipos necesitan una regla para decidir qué parchear primero.
 Una regla habitual es: **parchear todo lo que tenga CVSS ≥ 9.**
 Quise saber si esa regla apunta a las vulnerabilidades que los atacantes usan de verdad.
 
-## Resultados principales
+## Resultado
 
 - **El 94,5 % de los avisos ICS "críticos" (CVSS ≥ 9) no tiene explotación confirmada.**
   Solo 60 de 1.100 están en el catálogo KEV de CISA.
@@ -195,7 +55,7 @@ y cubre el 90 % de los avisos con ataques confirmados.
 ## Cómo lo hice
 
 1. **Datos.** Tres fuentes públicas, unidas por CVE: avisos ICS de CISA (ICS Advisory Project), CISA KEV y EPSS.
-2. **Herramientas.** SQLite (DB Browser) y SQL. Gráfico en HTML/CSS.
+2. **Herramientas.** SQLite y SQL. Gráfico en HTML/CSS.
 3. **Limpieza.** Fechas de M/D/AAAA a formato ISO. CVSS de texto a número.
    Listas de CVE separadas en filas con un CTE recursivo.
    28 filas sin CVE real eliminadas. Dos erratas de CISA en identificadores CVE corregidas.
@@ -207,7 +67,7 @@ y cubre el 90 % de los avisos con ataques confirmados.
 
 Fecha de corte: **2026-10-12**.
 
-## Capa de calidad del dato
+## Calidad del dato: qué se comprobó
 
 Convertí mi registro de limpieza en 20 reglas formales, repartidas en cinco dimensiones:
 completitud, validez, consistencia, unicidad y exactitud.
@@ -245,12 +105,14 @@ porque medirían la conversión al esquema de destino, no la calidad de la fuent
 Las reglas que siempre dieron cero (duplicados, rangos de valores, corte de KEV, integridad referencial)
 se mantienen como tests de regresión.
 
-## Límites
+## Limitaciones
 
 - **No estar en KEV no significa que nunca se explote.** KEV solo recoge casos confirmados.
 - **EPSS no es independiente de KEV.** EPSS usa datos de explotación, así que parte de su ventaja es esperable.
 - **El CVSS es por aviso**, no por CVE.
 - EPSS cambia cada día. Estos resultados son de una sola fecha.
+- **Las dos reglas no parchean el mismo número de avisos** (1.100 frente a 501).
+  Compararlas con el mismo número de parches está pendiente.
 
 ## Cómo reproducirlo
 
@@ -274,9 +136,29 @@ python scripts/build_db.py
   comparación de reglas (CVSS ≥ 9: 1.100 / 60 / 54 / 52,6 %; EPSS ≥ 0,1: 501 / 103 / 11 / 90,4 %),
   la misma muestra de 100 avisos y las 20 reglas de calidad (19 pasan, 1 es solo de monitorización).
 
-## Repositorio
+## Archivos
 
-La lista de archivos está en la sección *Repository* de la versión en inglés.
+```
+sql/01_explore.sql           consultas de exploración y resultados
+sql/02_clean.sql             tablas limpias: kev, epss, ics, ics_cve
+sql/03_verify.sql            tabla por aviso, H4 y comparación de reglas
+sql/04_sample.sql            Parte 2: muestra estratificada de 100 avisos
+sql/05_data_quality.sql      reglas de calidad, historial de ejecuciones y puntuación
+sql/05a_migrate_dq.sql       migración única de la primera base de datos
+scripts/build_db.py          reconstruye la base de datos desde los archivos crudos
+scripts/fetch_advisories.js  Parte 2: descarga el texto de los avisos
+scripts/run_ai.mjs           Parte 2: envía cada aviso a los dos modelos de IA
+prompts/prompt_v1.md         Parte 2: el prompt, fijado antes de la prueba
+data/COLUMNS.md              columnas que se conservan de cada fuente, y por qué
+data/clean/                  Parte 2: muestra, textos de los avisos, respuestas de la IA
+data/raw/SOURCES.md          enlaces de descarga y versiones
+cleaning_log.md              cada decisión de limpieza
+hypotheses.md                hipótesis y umbrales
+figures/                     gráfico de resultados (PNG y HTML)
+package.json                 dependencias de Node para los scripts de la Parte 2
+```
+
+Los datos crudos no se incluyen: los enlaces están en [data/raw/SOURCES.md](data/raw/SOURCES.md).
 
 ## Parte 2 (en curso, sin resultados todavía)
 
@@ -286,3 +168,7 @@ y comparo sus respuestas con KEV y EPSS.
 Hecho hasta ahora: una muestra de 100 avisos (`sql/04_sample.sql`) y respuestas para 11 de ellos
 (`data/clean/ai_labels.csv`). Sin conclusiones hasta completar la muestra.
 ¿Repiten el CVSS? ¿Se inventan "explotación activa"?
+
+## Autora
+
+Betzabeth Querales · Data Quality / Validación de datos · Máster en Data Analytics (VIU) · [LinkedIn](https://www.linkedin.com/in/betzabeth-querales)
