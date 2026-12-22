@@ -102,6 +102,18 @@ def main():
     for regla, k, _, _, _, lo, hi, exp in q("SELECT * FROM mismo_presupuesto"):
         rng = f"{lo}" if lo == hi else f"{lo}-{hi}, expected {exp}"
         print(f"     {regla:<14} patch {k:,}  in KEV {rng}")
+    # Optional: prospective check with the EPSS of one year earlier (sql/07_prospective_check.sql)
+    prev = [RAW / n for n in ("epss_scores-2025-10-12.csv.gz", "epss_scores-2025-10-12.csv") if (RAW / n).exists()]
+    if prev:
+        columns, rows = read_csv(prev[0], header=False)
+        load(con, "epss_t0_raw", columns, rows)
+        con.executescript((ROOT / "sql" / "07_prospective_check.sql").read_text(encoding="utf-8"))
+        r = q("SELECT COUNT(*), SUM(entra_en_kev), SUM(cvss >= 9), SUM((cvss >= 9) * entra_en_kev),"
+              " SUM(COALESCE(epss_t0, 0) >= 0.1), SUM((COALESCE(epss_t0, 0) >= 0.1) * entra_en_kev) FROM prospectivo").fetchone()
+        print(f"   prospective check (EPSS of 2025-10-12): {r[0]:,} advisories, {r[1]} entered KEV later;"
+              f" CVSS >= 9 patches {r[2]:,} and catches {r[3]}; EPSS >= 0.1 patches {r[4]:,} and catches {r[5]}")
+    else:
+        print("   prospective check skipped (optional file data/raw/epss_scores-2025-10-12.csv.gz not found)")
     print(f"   sample (Part 2): {q('SELECT COUNT(*) FROM muestra').fetchone()[0]} advisories")
     print("   data quality scorecard:")
     for row in q("SELECT * FROM v_scorecard"):
