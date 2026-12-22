@@ -123,7 +123,12 @@ se mantienen como tests de regresión.
 ## Limitaciones
 
 - **No estar en KEV no significa que nunca se explote.** KEV solo recoge casos confirmados.
-- **EPSS no es independiente de KEV.** EPSS usa datos de explotación, así que parte de su ventaja es esperable.
+- **EPSS no es independiente de KEV, y no se puede comprobar si anticipa la explotación.** EPSS usa datos de
+  explotación, así que parte de su ventaja es esperable. Intenté medirlo con el EPSS de un año antes
+  (2025-10-12, [`sql/07_prospective_check.sql`](sql/07_prospective_check.sql)): de los 3.375 avisos que ya
+  existían y no estaban en KEV, **solo 4 entraron en KEV en los 12 meses siguientes**. CVSS ≥ 9 (891 parches)
+  acertó 3 y EPSS ≥ 0,1 (346 parches) acertó 2. Con 4 casos no se puede concluir nada, y con fechas
+  anteriores (2022–2024) nunca hay más de 8: los avisos ICS antiguos casi nunca entran en KEV después.
 - **El CVSS es por aviso**, no por CVE.
 - EPSS cambia cada día. Estos resultados son de una sola fecha.
 - **Empates en CVSS.** Con el mismo presupuesto, el resultado de CVSS depende de cómo se desempate
@@ -162,6 +167,7 @@ sql/03_verify.sql            tabla por aviso, H4 y comparación de reglas
 sql/04_sample.sql            Parte 2: muestra estratificada de 100 avisos
 sql/05_data_quality.sql      reglas de calidad, historial de ejecuciones y puntuación
 sql/06_equal_budget.sql      comparación de reglas con el mismo número de parches
+sql/07_prospective_check.sql  comprobación con el EPSS de un año antes (opcional)
 sql/05a_migrate_dq.sql       migración única de la primera base de datos
 scripts/build_db.py          reconstruye la base de datos desde los archivos crudos
 scripts/fetch_advisories.js  Parte 2: descarga el texto de los avisos

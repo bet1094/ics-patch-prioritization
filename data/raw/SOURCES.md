@@ -7,6 +7,7 @@ Fechas en formato AAAA-MM-DD.
 | CISA_ICS_ADV_Master.csv | https://raw.githubusercontent.com/icsadvprj/ICS-Advisory-Project/7a2ffcf/ICS-CERT_ADV/CISA_ICS_ADV_Master.csv | 2026-10-13 | Commit 7a2ffcf (2026-10-09 03:58 UTC). Datos hasta el aviso del 2026-10-08. |
 | known_exploited_vulnerabilities.csv | https://www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv | 2026-10-13 | El CSV no trae número de versión. Copia fija equivalente en el repositorio oficial de CISA en GitHub: https://raw.githubusercontent.com/cisagov/kev-data/be330da604b41a3b29c84b3f0a0122d6d2167417/known_exploited_vulnerabilities.csv (commit del 2026-10-08, mismas 1.739 filas). |
 | epss_scores-2026-10-12.csv.gz | https://epss.empiricalsecurity.com/epss_scores-2026-10-12.csv.gz | 2026-10-13 | model_version v2026.06.15, score_date 2026-10-12 |
+| epss_scores-2025-10-12.csv.gz (opcional) | https://epss.empiricalsecurity.com/epss_scores-2025-10-12.csv.gz | 2026-12-22 | model_version v2025.03.14, score_date 2025-10-12. Solo para `sql/07_prospective_check.sql` |
 
 ## Carga en SQLite (`data/ics_project.db`)
 
